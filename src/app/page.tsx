@@ -5,22 +5,17 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   ShieldCheck,
-  Award,
   Package,
   FileText,
   ArrowRight,
   ChevronDown,
-  CheckCircle2,
   Globe,
   Sliders,
-  Sparkles,
-  Layers,
-  Truck,
-  Building2,
   BadgeCheck,
-  Check,
   Box,
-  Scale
+  MessageSquare,
+  Mail,
+  Building2
 } from 'lucide-react';
 import { getStoredSettings, getStoredProducts, getStoredMedia } from '@/lib/store';
 import { BusinessSettings, Product, MediaItem } from '@/types';
@@ -35,11 +30,37 @@ export default function HomePage() {
   const [estimatorSuta, setEstimatorSuta] = useState<string>('5 Suta');
   const [estimatorContainer, setEstimatorContainer] = useState<'20FT' | '40FTHQ'>('40FTHQ');
 
+  // Quick Inquiry Form State
+  const [inquiryName, setInquiryName] = useState('');
+  const [inquiryCompany, setInquiryCompany] = useState('');
+  const [inquiryEmail, setInquiryEmail] = useState('');
+  const [inquiryCountry, setInquiryCountry] = useState('');
+  const [inquiryMessage, setInquiryMessage] = useState('');
+
   useEffect(() => {
     setSettings(getStoredSettings());
     setProducts(getStoredProducts());
     setMedia(getStoredMedia());
   }, []);
+
+  const cleanWhatsapp = settings.whatsappNumber.replace(/[^0-9]/g, '');
+
+  const handleInquirySubmit = (method: 'whatsapp' | 'email') => {
+    if (!inquiryName || !inquiryCompany) {
+      alert('Please fill in your name and company name.');
+      return;
+    }
+
+    const textMsg = `Hello Royal Makhana Export Desk,\n\nName: ${inquiryName}\nCompany: ${inquiryCompany}\nEmail: ${inquiryEmail}\nCountry: ${inquiryCountry}\nRequirement: ${inquiryMessage || 'Wholesale Makhana Quote Request'}`;
+
+    if (method === 'whatsapp') {
+      const url = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(textMsg)}`;
+      window.open(url, '_blank');
+    } else {
+      const mailtoUrl = `mailto:${settings.contactEmail}?subject=${encodeURIComponent(`Export Inquiry from ${inquiryCompany}`)}&body=${encodeURIComponent(textMsg)}`;
+      window.location.href = mailtoUrl;
+    }
+  };
 
   const sutaScale = [
     { size: '3 Suta', mm: '9.0 - 11.0 mm', use: 'Milling, Powder, Extruded Snacks', density: 'High Density' },
@@ -64,7 +85,7 @@ export default function HomePage() {
     },
     {
       q: 'Why are public wholesale prices not displayed on product pages?',
-      a: 'Makhana is a seasonal commodity influenced by current harvest batch compositions, international shipping freight rates, destination port requirements, and ordered quantities. We provide formal personalized quotations (PDF format) upon RFQ submission.',
+      a: 'Makhana is a seasonal commodity influenced by current harvest batch compositions, international shipping freight rates, destination port requirements, and ordered quantities. We provide formal personalized quotations upon RFQ submission.',
     },
     {
       q: 'What packaging options are available for bulk export orders?',
@@ -79,7 +100,7 @@ export default function HomePage() {
         {/* Background Overlay Image */}
         <div className="absolute inset-0 z-0 opacity-20">
           <Image
-            src="https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&w=2000&q=80"
+            src="/images/WhatsApp Image 2026-11-16 at 12.39.26.jpeg"
             alt="Raw Indian Makhana Fox Nuts background"
             fill
             className="object-cover"
@@ -113,13 +134,15 @@ export default function HomePage() {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
 
-              <Link
-                href="/request-quote"
-                className="w-full sm:w-auto px-8 py-4 rounded-md bg-brand-primary text-amber-100 font-bold text-sm hover:bg-brand-accent transition-all border border-brand-gold/40 flex items-center justify-center gap-2 shadow-forest-glow"
+              <a
+                href={`https://wa.me/${cleanWhatsapp}?text=Hello, I would like to request a wholesale Makhana export quotation.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-8 py-4 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-all shadow-lg flex items-center justify-center gap-2"
               >
-                <FileText className="w-4 h-4 text-brand-gold" />
-                <span>Submit Wholesale RFQ</span>
-              </Link>
+                <MessageSquare className="w-4 h-4" />
+                <span>WhatsApp Inquiry</span>
+              </a>
 
               <Link
                 href="/request-sample"
@@ -137,8 +160,8 @@ export default function HomePage() {
                 <span className="text-[11px] text-amber-200/70 uppercase tracking-wider font-semibold">Precision Machine Sizing</span>
               </div>
               <div>
-                <span className="block font-serif text-2xl font-bold text-brand-gold">&lt; 8.0%</span>
-                <span className="text-[11px] text-amber-200/70 uppercase tracking-wider font-semibold">Max Moisture Spec</span>
+                <span className="block font-serif text-2xl font-bold text-brand-gold">0.0%</span>
+                <span className="text-[11px] text-amber-200/70 uppercase tracking-wider font-semibold">Moisture Spec</span>
               </div>
               <div>
                 <span className="block font-serif text-2xl font-bold text-brand-gold">Mithila</span>
@@ -156,7 +179,7 @@ export default function HomePage() {
             <div className="relative mx-auto max-w-md bg-brand-ivoryDark p-5 rounded-2xl shadow-2xl border-2 border-brand-gold/50 text-brand-dark">
               <div className="relative h-64 rounded-xl overflow-hidden mb-4 border border-brand-dark/20">
                 <Image
-                  src="https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&w=800&q=80"
+                  src="/images/WhatsApp Image 2026-11-16 at 12.39.275.jpeg"
                   alt="High quality raw Makhana batch sample"
                   fill
                   className="object-cover"
@@ -174,11 +197,11 @@ export default function HomePage() {
                 <div className="grid grid-cols-4 gap-1.5 text-center text-xs">
                   <div className="bg-white p-2 rounded border border-amber-900/10">
                     <span className="block text-gray-500 text-[9px] uppercase font-bold">Moisture</span>
-                    <span className="font-bold text-brand-primary">7.6%</span>
+                    <span className="font-bold text-brand-primary">0.0%</span>
                   </div>
                   <div className="bg-white p-2 rounded border border-amber-900/10">
                     <span className="block text-gray-500 text-[9px] uppercase font-bold">Broken</span>
-                    <span className="font-bold text-brand-primary">2.2%</span>
+                    <span className="font-bold text-brand-primary">0.45%</span>
                   </div>
                   <div className="bg-white p-2 rounded border border-amber-900/10">
                     <span className="block text-gray-500 text-[9px] uppercase font-bold">Purity</span>
@@ -298,7 +321,7 @@ export default function HomePage() {
               {[
                 { title: '25kg Poly Bulk Bags', desc: 'Primary 5-layer nitrogen flushed moisture barrier poly bags with outer woven sack.', icon: Package },
                 { title: '10kg Corrugated Boxes', desc: 'Double-wall corrugated boxes with inner PE pouch for sample or air cargo orders.', icon: Box },
-                { title: 'Palletized Container Stacking', desc: 'Heat-treated wooden or ISPM-15 compliant plastic pallets with shrink wrap.', icon: Layers },
+                { title: 'Palletized Container Stacking', desc: 'Heat-treated wooden or ISPM-15 compliant plastic pallets with shrink wrap.', icon: Box },
                 { title: 'Phytosanitary Certification', desc: 'Official Plant Quarantine inspection certificate issued prior to port departure.', icon: ShieldCheck },
               ].map((item, idx) => (
                 <div key={idx} className="bg-white p-5 rounded-xl border border-amber-900/10 shadow-sm space-y-2">
@@ -331,7 +354,7 @@ export default function HomePage() {
           <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-amber-900/10 hover:border-brand-gold transition-all group flex flex-col">
             <div className="relative h-48 bg-brand-dark">
               <Image
-                src="https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&w=600&q=80"
+                src="/images/WhatsApp Image 2026-11-16 at 12.39.26.jpeg"
                 alt="Regular Makhana 3 to 7 suta"
                 fill
                 className="object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
@@ -367,7 +390,7 @@ export default function HomePage() {
           <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-amber-900/10 hover:border-brand-gold transition-all group flex flex-col">
             <div className="relative h-48 bg-brand-dark">
               <Image
-                src="https://images.unsplash.com/photo-1608797178974-15b35a64ede9?auto=format&fit=crop&w=600&q=80"
+                src="/images/WhatsApp Image 2026-11-16 at 12.39.274.jpeg"
                 alt="Mixed Size Makhana"
                 fill
                 className="object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
@@ -403,7 +426,7 @@ export default function HomePage() {
           <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-amber-900/10 hover:border-brand-gold transition-all group flex flex-col">
             <div className="relative h-48 bg-brand-dark">
               <Image
-                src="https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&w=600&q=80"
+                src="/images/WhatsApp Image 2026-11-16 at 12.39.284.jpeg"
                 alt="Handpicked Makhana"
                 fill
                 className="object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
@@ -472,6 +495,125 @@ export default function HomePage() {
               )}
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* 6. DIRECT CONTACT INQUIRY SECTION */}
+      <section id="contact" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-2xl p-8 lg:p-12 shadow-sm border border-amber-900/10 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-5 space-y-4">
+            <span className="text-xs font-bold text-brand-gold uppercase tracking-widest">
+              Direct Contact Desk
+            </span>
+            <h2 className="font-serif text-3xl font-bold text-brand-dark">
+              Connect Directly With Our Export Desk
+            </h2>
+            <p className="text-xs text-gray-600 leading-relaxed">
+              Have specific size requirements, target pricing, or custom packaging needs? Connect directly via WhatsApp or Email.
+            </p>
+            <div className="space-y-3 pt-4 text-xs">
+              <div className="flex items-center gap-3 p-3 bg-brand-light rounded">
+                <Building2 className="w-5 h-5 text-brand-primary" />
+                <div>
+                  <span className="font-bold text-brand-dark block">Headquarters & Processing</span>
+                  <span className="text-gray-600">{settings.officeAddress}</span>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 p-3 bg-brand-light rounded">
+                <Globe className="w-5 h-5 text-brand-primary" />
+                <div>
+                  <span className="font-bold text-brand-dark block">Export Sea Ports</span>
+                  <span className="text-gray-600">{settings.exportPorts.join(', ')}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 bg-brand-ivory p-6 rounded-xl border border-amber-900/10 space-y-4">
+            <h3 className="font-serif text-lg font-bold text-brand-dark">Direct Wholesale Inquiry Form</h3>
+            <div className="space-y-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-gray-700 font-semibold mb-1">Your Full Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={inquiryName}
+                    onChange={(e) => setInquiryName(e.target.value)}
+                    placeholder="John Doe"
+                    className="w-full p-2.5 rounded border border-gray-300 focus:outline-none focus:border-brand-primary"
+                  />
+                </div>
+                <div>
+                  <label className="block text-gray-700 font-semibold mb-1">Company / Organization *</label>
+                  <input
+                    type="text"
+                    required
+                    value={inquiryCompany}
+                    onChange={(e) => setInquiryCompany(e.target.value)}
+                    placeholder="Global Foods Ltd."
+                    className="w-full p-2.5 rounded border border-gray-300 focus:outline-none focus:border-brand-primary"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-gray-700 font-semibold mb-1">Business Email *</label>
+                  <input
+                    type="email"
+                    required
+                    value={inquiryEmail}
+                    onChange={(e) => setInquiryEmail(e.target.value)}
+                    placeholder="john@company.com"
+                    className="w-full p-2.5 rounded border border-gray-300 focus:outline-none focus:border-brand-primary"
+                  />
+                </div>
+                <div>
+                  <label className="block text-gray-700 font-semibold mb-1">Country of Import *</label>
+                  <input
+                    type="text"
+                    required
+                    value={inquiryCountry}
+                    onChange={(e) => setInquiryCountry(e.target.value)}
+                    placeholder="United States, UAE, Germany, etc."
+                    className="w-full p-2.5 rounded border border-gray-300 focus:outline-none focus:border-brand-primary"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-gray-700 font-semibold mb-1">Inquiry Details / Quantity Requirements</label>
+                <textarea
+                  rows={3}
+                  value={inquiryMessage}
+                  onChange={(e) => setInquiryMessage(e.target.value)}
+                  placeholder="Specify Suta sizes required, estimated volume in Metric Tonnes, or packaging preferences..."
+                  className="w-full p-2.5 rounded border border-gray-300 focus:outline-none focus:border-brand-primary"
+                ></textarea>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => handleInquirySubmit('whatsapp')}
+                  className="w-full py-3 rounded bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-500 transition-colors shadow flex items-center justify-center gap-2"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  Send via WhatsApp
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleInquirySubmit('email')}
+                  className="w-full py-3 rounded bg-brand-gold text-brand-dark font-bold text-xs hover:bg-brand-goldHover transition-colors shadow flex items-center justify-center gap-2"
+                >
+                  <Mail className="w-4 h-4" />
+                  Send via Direct Email
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>

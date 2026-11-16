@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Globe, Phone, Mail, Award } from 'lucide-react';
+import { Globe, Phone, Mail, Award, Building2 } from 'lucide-react';
 import { BusinessSettings } from '@/types';
 
 interface AnnouncementBarProps {
@@ -12,13 +12,17 @@ export default function AnnouncementBar({ settings }: AnnouncementBarProps) {
   return (
     <div className="bg-brand-dark text-amber-100 text-xs py-2 px-4 border-b border-brand-primary/40 no-print">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
-        <div className="flex items-center gap-4 flex-wrap justify-center md:justify-start">
-          <span className="flex items-center gap-1.5 font-medium text-brand-gold">
-            <Award className="w-3.5 h-3.5" /> Direct Processors & Exporters from Mithila, India
+        <div className="flex items-center gap-3 flex-wrap justify-center md:justify-start">
+          <span className="flex items-center gap-1.5 font-bold text-brand-gold">
+            <Award className="w-3.5 h-3.5 text-brand-gold" /> Noon
+          </span>
+          <span className="text-amber-200/50">•</span>
+          <span className="flex items-center gap-1 text-amber-100 font-medium">
+            <Building2 className="w-3.5 h-3.5 text-brand-gold" /> A Brand of Bharat Traders (Registered Corporate Entity)
           </span>
           <span className="hidden lg:inline text-amber-200/40">|</span>
-          <span className="hidden lg:flex items-center gap-1">
-            <Globe className="w-3.5 h-3.5 text-amber-200/60" /> Wholesale Suta Sizes: 3 Suta to 7 Suta, Mixed & Handpicked
+          <span className="hidden lg:flex items-center gap-1 text-[11px] text-amber-200/80">
+            <Globe className="w-3.5 h-3.5 text-amber-200/60" /> Direct Exporters from Mithila, India
           </span>
         </div>
         <div className="flex items-center gap-4 text-xs font-medium">

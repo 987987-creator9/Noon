@@ -3,15 +3,16 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { FileText, CheckCircle2, Plus, Trash2 } from 'lucide-react';
-import { getStoredProducts, getStoredQuotes, saveStoredQuotes } from '@/lib/store';
-import { Product, WholesaleQuotation, QuotationItem } from '@/types';
+import { FileText, CheckCircle2, Plus, Trash2, MessageSquare, Mail } from 'lucide-react';
+import { getStoredProducts, getStoredSettings } from '@/lib/store';
+import { Product, QuotationItem, BusinessSettings } from '@/types';
 
 function RequestQuoteContent() {
   const searchParams = useSearchParams();
   const initialProductId = searchParams.get('productId') || '';
   const initialBatchId = searchParams.get('batchId') || '';
 
+  const [settings, setSettings] = useState<BusinessSettings>(getStoredSettings());
   const [products, setProducts] = useState<Product[]>([]);
   const [items, setItems] = useState<QuotationItem[]>([]);
 
@@ -27,9 +28,10 @@ function RequestQuoteContent() {
     adminNotes: '',
   });
 
-  const [submittedQuote, setSubmittedQuote] = useState<WholesaleQuotation | null>(null);
+  const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
 
   useEffect(() => {
+    setSettings(getStoredSettings());
     const loaded = getStoredProducts();
     setProducts(loaded);
 
@@ -47,6 +49,8 @@ function RequestQuoteContent() {
       ]);
     }
   }, []);
+
+  const cleanWhatsapp = settings.whatsappNumber.replace(/[^0-9]/g, '');
 
   const addItem = () => {
     if (products.length === 0) return;
@@ -88,79 +92,66 @@ function RequestQuoteContent() {
     setItems(updated);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (items.length === 0) {
-      alert('Please add at least one product item to your RFQ.');
+  const generateText = () => {
+    const itemSummary = items
+      .map((it, i) => `${i + 1}. ${it.productName} (${it.sutaSize}) - ${it.quantityKg} KG`)
+      .join('\n');
+
+    return `WHOLESALE MAKHANA RFQ INQUIRY\n\nBuyer: ${formData.buyerName}\nCompany: ${formData.companyName}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nDestination: ${formData.destinationPort || ''}, ${formData.country}\nTerms: ${formData.shippingTerms}\n\nRequested Products:\n${itemSummary}\n\nNotes: ${formData.adminNotes || 'None'}`;
+  };
+
+  const handleSendWhatsApp = () => {
+    if (!formData.buyerName || !formData.companyName) {
+      alert('Please fill in your name and company name.');
       return;
     }
+    const text = generateText();
+    window.open(`https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(text)}`, '_blank');
+    setSubmittedMessage(text);
+  };
 
-    const quoteNumber = `RFQ-2025-${Math.floor(1000 + Math.random() * 9000)}`;
-
-    const newQuote: WholesaleQuotation = {
-      id: `rfq-${Date.now()}`,
-      quoteNumber,
-      buyerName: formData.buyerName,
-      companyName: formData.companyName,
-      email: formData.email,
-      phone: formData.phone,
-      country: formData.country,
-      businessType: formData.businessType,
-      destinationPort: formData.destinationPort,
-      shippingTerms: formData.shippingTerms,
-      items,
-      currency: 'USD',
-      adminNotes: formData.adminNotes,
-      status: 'NEW',
-      createdAt: new Date().toISOString(),
-    };
-
-    const existing = getStoredQuotes();
-    saveStoredQuotes([newQuote, ...existing]);
-    setSubmittedQuote(newQuote);
+  const handleSendEmail = () => {
+    if (!formData.buyerName || !formData.companyName) {
+      alert('Please fill in your name and company name.');
+      return;
+    }
+    const text = generateText();
+    const mailtoUrl = `mailto:${settings.contactEmail}?subject=${encodeURIComponent(`Wholesale Makhana RFQ from ${formData.companyName}`)}&body=${encodeURIComponent(text)}`;
+    window.location.href = mailtoUrl;
+    setSubmittedMessage(text);
   };
 
   return (
     <>
-      {submittedQuote ? (
+      {submittedMessage ? (
         <div className="bg-white p-8 rounded-2xl border border-brand-gold shadow-xl text-center space-y-6">
           <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-10 h-10" />
           </div>
 
           <div className="space-y-2">
-            <h2 className="font-serif text-2xl font-bold text-brand-dark">Wholesale RFQ Received!</h2>
-            <p className="text-xs text-gray-600">Your quotation reference number is:</p>
-            <div className="inline-block px-4 py-2 rounded bg-brand-dark text-brand-gold font-serif font-bold text-lg">
-              {submittedQuote.quoteNumber}
-            </div>
+            <h2 className="font-serif text-2xl font-bold text-brand-dark">Wholesale RFQ Sent!</h2>
+            <p className="text-xs text-gray-600">Your quotation request has been dispatched to our export desk.</p>
           </div>
 
-          <div className="p-4 bg-brand-ivory rounded-xl border border-amber-900/10 text-xs text-left max-w-md mx-auto space-y-2">
-            <div>Company: <strong>{submittedQuote.companyName}</strong></div>
-            <div>Destination Port: <strong>{submittedQuote.destinationPort || 'Not specified'}, {submittedQuote.country}</strong></div>
-            <div>Requested Items: <strong>{submittedQuote.items.length} Product(s)</strong></div>
-            <div>Status: <span className="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded text-[10px]">NEW (PENDING PRICING)</span></div>
+          <div className="p-4 bg-brand-ivory rounded-xl border border-amber-900/10 text-xs text-left max-w-md mx-auto space-y-2 whitespace-pre-wrap">
+            {submittedMessage}
           </div>
-
-          <p className="text-xs text-gray-500">
-            Our export sales desk will calculate bulk pricing and issue a downloadable PDF quotation to <strong>{submittedQuote.email}</strong> within 24 hours.
-          </p>
 
           <div className="flex justify-center gap-4 pt-2">
             <button
-              onClick={() => setSubmittedQuote(null)}
+              onClick={() => setSubmittedMessage(null)}
               className="px-4 py-2 bg-brand-primary text-amber-100 text-xs font-semibold rounded"
             >
               Submit Another RFQ
             </button>
-            <Link href="/buyer" className="px-4 py-2 bg-brand-dark text-brand-gold text-xs font-semibold rounded">
-              Track in Buyer Portal →
+            <Link href="/" className="px-4 py-2 bg-brand-dark text-brand-gold text-xs font-semibold rounded">
+              Back to Homepage →
             </Link>
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl border border-amber-900/10 shadow-sm space-y-6">
+        <form onSubmit={(e) => e.preventDefault()} className="bg-white p-8 rounded-2xl border border-amber-900/10 shadow-sm space-y-6">
           {/* RFQ Items List */}
           <div className="space-y-4">
             <div className="flex justify-between items-center border-b border-gray-100 pb-3">
@@ -325,12 +316,25 @@ function RequestQuoteContent() {
             </div>
           </div>
 
-          <button
-            type="submit"
-            className="w-full py-4 rounded bg-brand-gold text-brand-dark font-bold text-xs hover:bg-brand-goldHover transition-colors shadow-lg"
-          >
-            Submit Wholesale RFQ Form
-          </button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs font-bold">
+            <button
+              type="button"
+              onClick={handleSendWhatsApp}
+              className="py-4 rounded bg-emerald-600 text-white hover:bg-emerald-500 transition-colors shadow-lg flex items-center justify-center gap-2"
+            >
+              <MessageSquare className="w-4 h-4" />
+              Send RFQ via WhatsApp
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSendEmail}
+              className="py-4 rounded bg-brand-gold text-brand-dark hover:bg-brand-goldHover transition-colors shadow-lg flex items-center justify-center gap-2"
+            >
+              <Mail className="w-4 h-4" />
+              Send RFQ via Direct Email
+            </button>
+          </div>
         </form>
       )}
     </>
@@ -343,13 +347,13 @@ export default function RequestQuotePage() {
       {/* Title */}
       <div className="text-center space-y-2">
         <span className="text-xs font-bold text-brand-gold uppercase tracking-widest flex items-center justify-center gap-1.5">
-          <FileText className="w-4 h-4 text-brand-gold" /> B2B Request For Quotation (RFQ)
+          <FileText className="w-4 h-4 text-brand-gold" /> Direct B2B Wholesale RFQ
         </span>
         <h1 className="font-serif text-3xl font-bold text-brand-dark">
           Submit Wholesale Price Quotation Request
         </h1>
         <p className="text-gray-600 text-xs max-w-xl mx-auto leading-relaxed">
-          Request official wholesale pricing, shipping charges, packaging costs, and lead times for container or bulk air shipments.
+          Request official wholesale pricing, shipping charges, packaging costs, and lead times for container or bulk air shipments directly via WhatsApp or Email.
         </p>
       </div>
 

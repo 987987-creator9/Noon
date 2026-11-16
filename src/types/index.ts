@@ -68,32 +68,6 @@ export interface MediaItem {
   caption?: string;
 }
 
-export interface SampleRequest {
-  id: string;
-  requestNumber: string;
-  buyerName: string;
-  companyName: string;
-  email: string;
-  phone: string;
-  country: string;
-  deliveryAddress: string;
-  productId: string;
-  productName: string;
-  sutaSize: SutaSize;
-  quality: QualitySelection;
-  batchId?: string;
-  sampleQtyKg: number;
-  packagingPreference: string;
-  additionalNotes?: string;
-  status: 'PENDING' | 'UNDER_REVIEW' | 'APPROVED' | 'AWAITING_PAYMENT' | 'PAYMENT_RECEIVED' | 'PREPARING' | 'DISPATCHED' | 'DELIVERED' | 'REJECTED' | 'CANCELLED';
-  sampleCharge?: number;
-  shippingCharge?: number;
-  totalCharge?: number;
-  currency?: string;
-  trackingNumber?: string;
-  createdAt: string;
-}
-
 export interface QuotationItem {
   productId: string;
   productName: string;
@@ -101,37 +75,6 @@ export interface QuotationItem {
   quality: string;
   batchId?: string;
   quantityKg: number;
-  targetPricePerKg?: number;
-  adminPricePerKg?: number;
-  subtotal?: number;
-}
-
-export interface WholesaleQuotation {
-  id: string;
-  quoteNumber: string;
-  buyerName: string;
-  companyName: string;
-  email: string;
-  phone: string;
-  country: string;
-  businessType: string;
-  destinationPort?: string;
-  shippingTerms?: string;
-  containerType?: '20FT FCL' | '40FT HQ FCL' | 'LCL Air Express';
-  phytosanitaryRequired?: boolean;
-  originCertificateRequired?: boolean;
-  items: QuotationItem[];
-  currency: string;
-  shippingCharge?: number;
-  packagingCharge?: number;
-  taxAmount?: number;
-  totalAmount?: number;
-  paymentTerms?: string;
-  deliveryTerms?: string;
-  validityDays?: number;
-  adminNotes?: string;
-  status: 'NEW' | 'UNDER_REVIEW' | 'PREPARED' | 'SENT' | 'NEGOTIATION' | 'ACCEPTED' | 'REJECTED' | 'EXPIRED';
-  createdAt: string;
 }
 
 export interface BusinessSettings {
@@ -150,17 +93,4 @@ export interface BusinessSettings {
   heroHeadline: string;
   heroSubheadline: string;
   aboutText: string;
-}
-
-export interface BuyerProfile {
-  id: string;
-  email: string;
-  fullName: string;
-  companyName: string;
-  phone: string;
-  country: string;
-  businessType: string;
-  taxId?: string;
-  address?: string;
-  role: 'buyer' | 'super_admin' | 'product_manager' | 'media_manager' | 'order_manager' | 'enquiry_manager';
 }

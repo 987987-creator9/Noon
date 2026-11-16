@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06130D" />
+      <stop offset="100%" stop-color="#143D30" />
+    </linearGradient>
+    <linearGradient id="bagGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2D7C3" />
+      <stop offset="100%" stop-color="#C5B59C" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" rx="16" fill="url(#bgGrad)" />
+
+  <!-- Title Header -->
+  <text x="400" y="45" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#D4AF37" text-anchor="middle">
+    25kg Poly Bulk Bag Nitrogen Vacuum Sealing
+  </text>
+  <text x="400" y="70" font-family="sans-serif" font-size="12" fill="#E8F2EE" text-anchor="middle" opacity="0.8">
+    5-Layer Moisture Barrier Inner Poly Bag with Nitrogen Flush for Sea Export Transit
+  </text>
+
+  <!-- 25kg Bulk Bag Graphic -->
+  <rect x="260" y="110" width="280" height="300" rx="16" fill="url(#bagGrad)" stroke="#D4AF37" stroke-width="2" />
+
+  <!-- Bag Seal Bar Top -->
+  <rect x="250" y="100" width="300" height="24" rx="4" fill="#1F5A47" stroke="#D4AF37" stroke-width="1.5" />
+  <text x="400" y="116" font-family="sans-serif" font-size="11" font-weight="bold" fill="#D4AF37" text-anchor="middle">
+    Thermal Heat Seal &amp; Nitrogen Injection Head
+  </text>
+
+  <!-- Label Stamp on Bag -->
+  <rect x="300" y="160" width="200" height="180" rx="8" fill="#FFFFFF" stroke="#143D30" stroke-width="1" />
+  <text x="400" y="190" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#06130D" text-anchor="middle">ROYAL MAKHANA INDIA</text>
+  <text x="400" y="210" font-family="sans-serif" font-size="10" font-weight="bold" fill="#D4AF37" text-anchor="middle">RAW FOX NUTS EXPORT</text>
+  <line x1="320" y1="225" x2="480" y2="225" stroke="#143D30" stroke-width="1" />
+
+  <text x="320" y="250" font-family="sans-serif" font-size="10" fill="#333333">NET WEIGHT: 25.0 KG</text>
+  <text x="320" y="270" font-family="sans-serif" font-size="10" fill="#333333">MOISTURE SPEC: 0.0%</text>
+  <text x="320" y="290" font-family="sans-serif" font-size="10" fill="#333333">ORIGIN: BIHAR, INDIA</text>
+  <text x="320" y="310" font-family="sans-serif" font-size="10" fill="#333333">LOT REF: BATCH-2025-EXPORT</text>
+
+  <!-- Bottom Badges -->
+  <g transform="translate(140, 440)">
+    <rect width="160" height="30" rx="6" fill="#143D30" stroke="#D4AF37" stroke-width="1" />
+    <text x="80" y="20" font-family="sans-serif" font-size="10" font-weight="bold" fill="#E8F2EE" text-anchor="middle">
+      ✓ Nitrogen Flushed
+    </text>
+  </g>
+
+  <g transform="translate(320, 440)">
+    <rect width="160" height="30" rx="6" fill="#143D30" stroke="#D4AF37" stroke-width="1" />
+    <text x="80" y="20" font-family="sans-serif" font-size="10" font-weight="bold" fill="#E8F2EE" text-anchor="middle">
+      ✓ 5-Layer Poly Barrier
+    </text>
+  </g>
+
+  <g transform="translate(500, 440)">
+    <rect width="160" height="30" rx="6" fill="#143D30" stroke="#D4AF37" stroke-width="1" />
+    <text x="80" y="20" font-family="sans-serif" font-size="10" font-weight="bold" fill="#E8F2EE" text-anchor="middle">
+      ✓ 24-Month Shelf Life
+    </text>
+  </g>
+</svg>

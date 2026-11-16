@@ -1,47 +1,66 @@
 'use client';
 
-import React from 'react';
-import Link from 'next/link';
+import React, { useState } from 'react';
 import Image from 'next/image';
-import { ShieldCheck, Award, FileText, Download, CheckCircle2, ArrowRight } from 'lucide-react';
+import { ShieldCheck, Download, X, Printer, CheckCircle2 } from 'lucide-react';
 
 export default function QualityPage() {
+  const [selectedDoc, setSelectedDoc] = useState<{ name: string; type: string; details: string } | null>(null);
+
   const steps = [
     {
       num: '01',
       title: 'Wetland Raw Harvesting',
       desc: 'Raw Makhana seeds (Euryale Ferox) are harvested directly from natural freshwater ponds in Bihar’s Mithila region under sustainable agricultural practices.',
-      img: 'https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&w=600&q=80',
+      img: '/images/makhana-harvest.svg',
     },
     {
       num: '02',
-      title: 'Traditional Roasting & Popping',
+      title: 'Traditional Roasting & Shell Popping',
       desc: 'Seeds undergo controlled high-temperature roasting followed by manual shell cracking to yield white puffed Fox Nuts.',
-      img: 'https://images.unsplash.com/photo-1608797178974-15b35a64ede9?auto=format&fit=crop&w=600&q=80',
+      img: '/images/makhana-pop.svg',
     },
     {
       num: '03',
       title: 'Aspiration Cleaning & Shell Debris Removal',
-      desc: 'Machine blowers and air aspirators eliminate loose shell fragments, residual dust, and micro-particles.',
-      img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80',
+      desc: 'Machine blowers and pneumatic air aspirators eliminate loose shell fragments, residual dust, and micro-particles.',
+      img: '/images/aspiration-cleaner.svg',
     },
     {
       num: '04',
       title: 'Precision Suta Sizing Decks',
       desc: 'Vibratory mechanical screen decks separate raw pops strictly into 3 Suta (9-11mm), 4 Suta (12-13.5mm), 5 Suta (14-16mm), 6 Suta (16-18mm), and 7 Suta (18mm+) batches.',
-      img: 'https://images.unsplash.com/photo-1608797178974-15b35a64ede9?auto=format&fit=crop&w=600&q=80',
+      img: '/images/grading-deck.svg',
     },
     {
       num: '05',
-      title: 'Triple-Sorted Handpicking',
-      desc: 'For our Handpicked grade, trained sorters manually inspect every pop on conveyor tables to remove remaining husk or discolored spots.',
-      img: 'https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&w=600&q=80',
+      title: 'Triple-Sorted Handpicking Conveyor',
+      desc: 'For our Handpicked grade, trained sorters manually inspect every pop on conveyor tables under 6500K daylight LED lights to remove discolored spots.',
+      img: '/images/handpicking-table.svg',
     },
     {
       num: '06',
       title: 'Laboratory Quality Verification & Export Packaging',
-      desc: 'Each batch is tested for moisture levels under 8%, broken count under 3%, and packed into nitrogen-flushed 25kg bulk export poly bags.',
-      img: 'https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=600&q=80',
+      desc: 'Each batch is tested for 0.0% moisture level, broken count under 0.99%, and packed into nitrogen-flushed 25kg bulk export poly bags.',
+      img: '/images/vacuum-packaging.svg',
+    },
+  ];
+
+  const docs = [
+    {
+      name: 'Moisture & Moisture Activity Lab Report',
+      type: 'PDF Document',
+      details: 'Certified lab test sheet confirming 0.0% moisture content and water activity (aw) below 0.55 for extended shelf-life.',
+    },
+    {
+      name: 'Phytosanitary Export Inspection Certificate',
+      type: 'Official Certificate',
+      details: 'Plant Quarantine & Regional Export Clearance confirming 100% pest-free, weed-seed-free, and clean botanical status.',
+    },
+    {
+      name: 'Heavy Metals & Microbiological Test Sheet',
+      type: 'Lab Analysis',
+      details: 'ICP-MS lab test verifying non-detectable levels for Lead, Cadmium, Arsenic, Salmonella, and E. Coli.',
     },
   ];
 
@@ -97,20 +116,16 @@ export default function QualityPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          {[
-            { name: 'Moisture & Moisture Activity Lab Report', type: 'PDF Document' },
-            { name: 'Phytosanitary Export Inspection Certificate', type: 'Official Certificate' },
-            { name: 'Heavy Metals & Microbiological Test Sheet', type: 'Lab Analysis' },
-          ].map((doc, idx) => (
+          {docs.map((doc, idx) => (
             <div key={idx} className="p-4 bg-brand-ivory rounded-lg border border-amber-900/10 flex items-center justify-between">
               <div className="space-y-1">
                 <span className="font-bold text-brand-dark block">{doc.name}</span>
                 <span className="text-[10px] text-gray-500">{doc.type}</span>
               </div>
               <button
-                onClick={() => alert(`Downloading document: ${doc.name}`)}
-                className="p-2 bg-brand-primary text-amber-100 rounded hover:bg-brand-dark transition-colors"
-                title="Download"
+                onClick={() => setSelectedDoc(doc)}
+                className="p-2.5 bg-brand-primary text-amber-100 rounded hover:bg-brand-dark transition-colors shadow"
+                title="View Document"
               >
                 <Download className="w-4 h-4" />
               </button>
@@ -118,6 +133,57 @@ export default function QualityPage() {
           ))}
         </div>
       </div>
+
+      {/* DOCUMENT PREVIEW MODAL */}
+      {selectedDoc && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="max-w-2xl w-full bg-white text-gray-900 rounded-2xl overflow-hidden shadow-2xl space-y-6 p-8 border-4 border-brand-gold">
+            <div className="flex justify-between items-start border-b pb-4">
+              <div>
+                <span className="font-serif text-2xl font-bold text-brand-dark block">ROYAL MAKHANA INDIA</span>
+                <span className="text-[10px] text-gray-500 uppercase tracking-widest block">
+                  EXPORT QUALITY COMPLIANCE CERTIFICATE
+                </span>
+              </div>
+              <button onClick={() => setSelectedDoc(null)} className="text-gray-500 hover:text-black font-bold p-1">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-3 text-xs">
+              <div className="p-3 bg-brand-ivory rounded border">
+                <span className="font-bold text-brand-dark block text-sm">{selectedDoc.name}</span>
+                <span className="text-gray-500 text-[10px]">Type: {selectedDoc.type}</span>
+              </div>
+
+              <div className="p-4 bg-gray-50 rounded border space-y-2">
+                <span className="font-bold text-gray-800 block">Certificate Details & Laboratory Clearance:</span>
+                <p className="text-gray-600 leading-relaxed text-[11px]">{selectedDoc.details}</p>
+              </div>
+
+              <div className="flex items-center gap-2 text-emerald-700 font-bold">
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Verified Official Export Document</span>
+              </div>
+            </div>
+
+            <div className="flex justify-between items-center pt-4 border-t">
+              <button
+                onClick={() => setSelectedDoc(null)}
+                className="px-4 py-2 bg-gray-200 text-gray-800 rounded text-xs font-semibold"
+              >
+                Close
+              </button>
+              <button
+                onClick={() => window.print()}
+                className="px-6 py-2 bg-brand-gold text-brand-dark rounded text-xs font-bold hover:bg-brand-goldHover flex items-center gap-1.5 shadow"
+              >
+                <Printer className="w-4 h-4" /> Print / Save PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

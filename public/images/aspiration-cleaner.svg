@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06130D" />
+      <stop offset="100%" stop-color="#143D30" />
+    </linearGradient>
+    <linearGradient id="cycloneGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1F5A47" />
+      <stop offset="50%" stop-color="#2A6F59" />
+      <stop offset="100%" stop-color="#143D30" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" rx="16" fill="url(#bgGrad)" />
+
+  <!-- Title Header -->
+  <text x="400" y="45" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#D4AF37" text-anchor="middle">
+    High-Velocity Air Aspiration Husk Cleaner
+  </text>
+  <text x="400" y="70" font-family="sans-serif" font-size="12" fill="#E8F2EE" text-anchor="middle" opacity="0.8">
+    Pneumatic Cyclone Blower Removing Shell Fragments and Dust Particles
+  </text>
+
+  <!-- Cyclone Separator Tower -->
+  <path d="M 320,110 L 480,110 L 440,280 L 360,280 Z" fill="url(#cycloneGrad)" stroke="#D4AF37" stroke-width="2" />
+  <rect x="340" y="280" width="120" height="80" fill="#143D30" stroke="#D4AF37" stroke-width="1.5" />
+
+  <!-- Air Flow Stream Vectors -->
+  <path d="M 200,160 C 260,140 320,150 350,180 C 380,210 390,260 400,320" fill="none" stroke="#D4AF37" stroke-width="3" stroke-dasharray="6 4" />
+  <path d="M 450,140 C 520,120 580,150 600,180" fill="none" stroke="#E8F2EE" stroke-width="2" opacity="0.6" />
+
+  <!-- Heavy Clean Pops Discharging Bottom -->
+  <circle cx="390" cy="380" r="14" fill="#FFFFFF" />
+  <circle cx="410" cy="400" r="15" fill="#FAF6ED" />
+  <circle cx="380" cy="420" r="16" fill="#FFFFFF" />
+
+  <!-- Light Dust / Shell Fragments Expelled Top -->
+  <circle cx="580" cy="160" r="4" fill="#8B5A2B" />
+  <circle cx="610" cy="170" r="3" fill="#8B5A2B" />
+  <circle cx="590" cy="190" r="5" fill="#8B5A2B" />
+
+  <!-- Exhaust Fan Housing -->
+  <circle cx="540" cy="140" r="35" fill="#2A3A33" stroke="#D4AF37" stroke-width="1.5" />
+  <text x="540" y="145" font-family="sans-serif" font-size="10" font-weight="bold" fill="#D4AF37" text-anchor="middle">Air Blower</text>
+
+  <!-- Spec Badges -->
+  <g transform="translate(140, 440)">
+    <rect width="160" height="30" rx="6" fill="#143D30" stroke="#D4AF37" stroke-width="1" />
+    <text x="80" y="20" font-family="sans-serif" font-size="10" font-weight="bold" fill="#E8F2EE" text-anchor="middle">
+      ✓ 99.9% Dust Free
+    </text>
+  </g>
+
+  <g transform="translate(320, 440)">
+    <rect width="160" height="30" rx="6" fill="#143D30" stroke="#D4AF37" stroke-width="1" />
+    <text x="80" y="20" font-family="sans-serif" font-size="10" font-weight="bold" fill="#E8F2EE" text-anchor="middle">
+      ✓ Zero Shell Residue
+    </text>
+  </g>
+
+  <g transform="translate(500, 440)">
+    <rect width="160" height="30" rx="6" fill="#143D30" stroke="#D4AF37" stroke-width="1" />
+    <text x="80" y="20" font-family="sans-serif" font-size="10" font-weight="bold" fill="#E8F2EE" text-anchor="middle">
+      ✓ Closed Air Recycling
+    </text>
+  </g>
+</svg>

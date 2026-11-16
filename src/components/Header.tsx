@@ -3,16 +3,15 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, FileText, Package, User, Shield, ChevronDown } from 'lucide-react';
-import { BusinessSettings, BuyerProfile } from '@/types';
+import { Menu, X, Mail, MessageSquare, ChevronDown } from 'lucide-react';
+import { BusinessSettings } from '@/types';
 import AnnouncementBar from './AnnouncementBar';
 
 interface HeaderProps {
   settings: BusinessSettings;
-  user?: BuyerProfile | null;
 }
 
-export default function Header({ settings, user }: HeaderProps) {
+export default function Header({ settings }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
@@ -25,6 +24,8 @@ export default function Header({ settings, user }: HeaderProps) {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const cleanWhatsapp = settings.whatsappNumber.replace(/[^0-9]/g, '');
 
   const navLinks = [
     { name: 'Home', href: '/' },
@@ -60,17 +61,17 @@ export default function Header({ settings, user }: HeaderProps) {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
-            {/* Brand Logo & Name */}
+            {/* Brand Logo & Corporate Entity Tag */}
             <Link href="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-full bg-brand-gold flex items-center justify-center font-serif text-brand-dark font-bold text-xl shadow-md group-hover:scale-105 transition-transform">
-                M
+              <div className="w-10 h-10 rounded-full bg-brand-gold flex items-center justify-center font-serif text-brand-dark font-bold text-2xl shadow-md group-hover:scale-105 transition-transform">
+                N
               </div>
               <div>
-                <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-amber-50 group-hover:text-brand-gold transition-colors block">
-                  {settings.brandName}
+                <span className="font-serif text-2xl font-bold tracking-tight text-amber-50 group-hover:text-brand-gold transition-colors block">
+                  NOON
                 </span>
-                <span className="text-[10px] text-amber-200/70 tracking-widest uppercase block -mt-1 font-sans">
-                  Digital B2B Showroom
+                <span className="text-[10px] text-brand-gold/90 font-semibold tracking-wide uppercase block -mt-1 font-sans">
+                  A Brand of Bharat Traders
                 </span>
               </div>
             </Link>
@@ -134,59 +135,37 @@ export default function Header({ settings, user }: HeaderProps) {
               })}
             </div>
 
-            {/* Action Buttons */}
-            <div className="hidden lg:flex items-center gap-2">
-              <Link
-                href="/request-sample"
-                className="flex items-center gap-1.5 px-3 py-2 rounded text-xs font-semibold bg-brand-primary text-amber-100 hover:bg-brand-accent transition-colors border border-brand-gold/30"
+            {/* Action Buttons: Direct WhatsApp & Email Quote */}
+            <div className="hidden lg:flex items-center gap-2.5">
+              <a
+                href={`https://wa.me/${cleanWhatsapp}?text=Hello Noon / Bharat Traders, I am interested in wholesale Makhana export inquiry.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-sm"
               >
-                <Package className="w-3.5 h-3.5 text-brand-gold" />
-                <span>Request Sample</span>
-              </Link>
+                <MessageSquare className="w-3.5 h-3.5" />
+                <span>WhatsApp Desk</span>
+              </a>
 
               <Link
                 href="/request-quote"
-                className="flex items-center gap-1.5 px-3 py-2 rounded text-xs font-semibold bg-brand-gold text-brand-dark hover:bg-brand-goldHover transition-colors shadow-sm"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded text-xs font-bold bg-brand-gold text-brand-dark hover:bg-brand-goldHover transition-colors shadow-sm"
               >
-                <FileText className="w-3.5 h-3.5" />
-                <span>Request Quote</span>
-              </Link>
-
-              {user ? (
-                <Link
-                  href={user.role === 'buyer' ? '/buyer' : '/admin'}
-                  className="flex items-center gap-1 px-3 py-2 rounded text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition-colors"
-                >
-                  <User className="w-3.5 h-3.5 text-brand-gold" />
-                  <span>{user.fullName.split(' ')[0]}</span>
-                </Link>
-              ) : (
-                <Link
-                  href="/login"
-                  className="flex items-center gap-1 px-2.5 py-2 text-xs font-medium text-amber-200 hover:text-white transition-colors"
-                >
-                  <User className="w-3.5 h-3.5" />
-                  <span>Login</span>
-                </Link>
-              )}
-
-              <Link
-                href="/admin"
-                className="p-2 text-amber-200/60 hover:text-brand-gold transition-colors"
-                title="Admin Dashboard"
-              >
-                <Shield className="w-4 h-4" />
+                <Mail className="w-3.5 h-3.5" />
+                <span>Email Quotation</span>
               </Link>
             </div>
 
             {/* Mobile menu button */}
             <div className="flex xl:hidden items-center gap-2">
-              <Link
-                href="/request-quote"
-                className="px-2.5 py-1.5 rounded text-xs font-semibold bg-brand-gold text-brand-dark"
+              <a
+                href={`https://wa.me/${cleanWhatsapp}?text=Hello Noon / Bharat Traders, I am interested in wholesale Makhana export inquiry.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2.5 py-1.5 rounded text-xs font-bold bg-emerald-600 text-white"
               >
-                Quote
-              </Link>
+                WhatsApp
+              </a>
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 rounded-md text-amber-100 hover:text-white hover:bg-brand-primary focus:outline-none"
@@ -227,38 +206,24 @@ export default function Header({ settings, user }: HeaderProps) {
             ))}
 
             <div className="pt-4 border-t border-brand-primary/40 space-y-2">
-              <Link
-                href="/request-sample"
+              <a
+                href={`https://wa.me/${cleanWhatsapp}?text=Hello Noon / Bharat Traders, I am interested in wholesale Makhana export inquiry.`}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded bg-brand-primary text-amber-100 font-semibold text-xs border border-brand-gold/30"
+                className="flex items-center justify-center gap-2 w-full py-2.5 rounded bg-emerald-600 text-white font-bold text-xs"
               >
-                <Package className="w-4 h-4 text-brand-gold" />
-                Request Paid Sample
-              </Link>
+                <MessageSquare className="w-4 h-4" />
+                Direct WhatsApp Inquiry
+              </a>
               <Link
                 href="/request-quote"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded bg-brand-gold text-brand-dark font-semibold text-xs"
+                className="flex items-center justify-center gap-2 w-full py-2.5 rounded bg-brand-gold text-brand-dark font-bold text-xs"
               >
-                <FileText className="w-4 h-4" />
-                Request Wholesale Quotation
+                <Mail className="w-4 h-4" />
+                Request Email Quotation
               </Link>
-              <div className="flex justify-between items-center pt-2">
-                <Link
-                  href="/login"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-1.5 text-xs text-amber-200"
-                >
-                  <User className="w-4 h-4" /> Buyer Portal
-                </Link>
-                <Link
-                  href="/admin"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-1.5 text-xs text-brand-gold"
-                >
-                  <Shield className="w-4 h-4" /> Admin Panel
-                </Link>
-              </div>
             </div>
           </div>
         )}

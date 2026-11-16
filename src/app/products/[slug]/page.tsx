@@ -4,8 +4,6 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  ShieldCheck,
-  CheckCircle2,
   Package,
   FileText,
   Download,
@@ -13,8 +11,9 @@ import {
   ArrowLeft,
   Sliders,
   Box,
-  Check,
-  Award
+  X,
+  Printer,
+  Mail
 } from 'lucide-react';
 import { getStoredProducts, getStoredSettings } from '@/lib/store';
 import { Product, ProductBatch, BusinessSettings } from '@/types';
@@ -32,6 +31,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
     product && product.images.length > 0 ? product.images[0] : ''
   );
   const [zoomStyle, setZoomStyle] = useState<{ display: string; transformOrigin?: string }>({ display: 'none' });
+  const [showSpecSheetModal, setShowSpecSheetModal] = useState(false);
 
   useEffect(() => {
     setProducts(getStoredProducts());
@@ -51,6 +51,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
   }
 
   const currentBatch = activeBatch || (product.batches.length > 0 ? product.batches[0] : null);
+  const cleanWhatsapp = settings.whatsappNumber.replace(/[^0-9]/g, '');
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
@@ -65,6 +66,8 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
   const handleMouseLeave = () => {
     setZoomStyle({ display: 'none' });
   };
+
+  const whatsappInquiryText = `Hello Royal Makhana Export Desk,\n\nI am inspecting product batch ${currentBatch?.batchNumber || ''} (${product.name}).\nSuta Size: ${product.sutaSize}\nQuality: ${product.quality}\nMoisture Spec: ${currentBatch?.moisturePct}%\nMM Range: ${currentBatch?.exactMmRange}\n\nPlease share wholesale pricing and freight quotes.`;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
@@ -269,12 +272,22 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
             </div>
           )}
 
-          {/* ACTION BUTTONS */}
+          {/* ACTION BUTTONS DIRECT TO WHATSAPP & EMAIL */}
           <div className="space-y-3 pt-2">
+            <a
+              href={`https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(whatsappInquiryText)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-4 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow-lg"
+            >
+              <MessageSquare className="w-4 h-4" />
+              <span>Inquire / Order Batch via WhatsApp</span>
+            </a>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Link
                 href={`/request-sample?productId=${product.id}&batchId=${currentBatch?.id || ''}`}
-                className="py-3.5 px-4 rounded-md bg-brand-primary text-amber-100 font-bold text-xs hover:bg-brand-dark transition-all shadow border border-brand-gold/30 flex items-center justify-center gap-2"
+                className="py-3 px-4 rounded-md bg-brand-primary text-amber-100 font-bold text-xs hover:bg-brand-dark transition-all shadow border border-brand-gold/30 flex items-center justify-center gap-2"
               >
                 <Package className="w-4 h-4 text-brand-gold" />
                 <span>Request Paid Sample</span>
@@ -282,38 +295,99 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
 
               <Link
                 href={`/request-quote?productId=${product.id}&batchId=${currentBatch?.id || ''}`}
-                className="py-3.5 px-4 rounded-md bg-brand-gold text-brand-dark font-bold text-xs hover:bg-brand-goldHover transition-all shadow flex items-center justify-center gap-2"
+                className="py-3 px-4 rounded-md bg-brand-gold text-brand-dark font-bold text-xs hover:bg-brand-goldHover transition-all shadow flex items-center justify-center gap-2"
               >
-                <FileText className="w-4 h-4" />
-                <span>Request Wholesale Quote</span>
+                <Mail className="w-4 h-4" />
+                <span>Request Email Quote</span>
               </Link>
             </div>
-
-            <a
-              href={`https://wa.me/${settings.whatsappNumber.replace(/[^0-9]/g, '')}?text=Hello, I am interested in wholesale order for batch ${currentBatch?.batchNumber || product.name}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-3 rounded-md bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors shadow"
-            >
-              <MessageSquare className="w-4 h-4" />
-              <span>Inquire via Direct WhatsApp</span>
-            </a>
           </div>
 
           <div className="p-3.5 bg-brand-light rounded-lg border border-brand-primary/20 flex items-center justify-between text-xs">
             <div className="flex items-center gap-2 text-brand-dark font-medium">
               <Download className="w-4 h-4 text-brand-primary" />
-              <span>Download Technical Specification Sheet (PDF)</span>
+              <span>Technical Specification Certificate (PDF)</span>
             </div>
             <button
-              onClick={() => alert(`Downloading Spec Sheet PDF for ${product.name} (${currentBatch?.batchNumber})...`)}
-              className="px-3 py-1.5 rounded bg-brand-primary text-amber-100 font-bold text-[11px] hover:bg-brand-dark"
+              onClick={() => setShowSpecSheetModal(true)}
+              className="px-3.5 py-1.5 rounded bg-brand-primary text-amber-100 font-bold text-[11px] hover:bg-brand-dark shadow"
             >
-              Download PDF
+              View / Download PDF
             </button>
           </div>
         </div>
       </div>
+
+      {/* TECHNICAL SPEC SHEET MODAL */}
+      {showSpecSheetModal && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+          <div className="max-w-2xl w-full bg-white text-gray-900 rounded-2xl overflow-hidden shadow-2xl space-y-6 p-8 border-4 border-brand-gold max-h-[90vh] overflow-y-auto">
+            <div className="flex justify-between items-start border-b-2 border-brand-dark pb-4">
+              <div>
+                <span className="font-serif text-2xl font-bold text-brand-dark block">{settings.brandName}</span>
+                <span className="text-[10px] text-gray-500 uppercase tracking-widest block">
+                  TECHNICAL BATCH SPECIFICATION CERTIFICATE
+                </span>
+                <span className="text-xs text-gray-600 mt-1 block">
+                  Origin: {settings.businessOrigin}
+                </span>
+              </div>
+              <button onClick={() => setShowSpecSheetModal(false)} className="text-gray-500 hover:text-black font-bold p-1">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-4 text-xs">
+              <div className="bg-brand-ivory p-4 rounded-lg border border-amber-900/10 space-y-1">
+                <div className="text-brand-dark font-bold text-sm">{product.name}</div>
+                <div className="text-gray-600">Suta Sizing: <strong>{product.sutaSize}</strong> | Quality: <strong>{product.quality}</strong></div>
+                <div className="text-gray-600">Batch Ref: <strong className="text-brand-primary">{currentBatch?.batchNumber}</strong></div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="p-3 bg-gray-50 rounded border">
+                  <span className="text-gray-500 text-[10px] uppercase font-bold block">Size Measurement Range</span>
+                  <span className="font-bold text-brand-dark text-sm">{currentBatch?.exactMmRange}</span>
+                </div>
+                <div className="p-3 bg-gray-50 rounded border">
+                  <span className="text-gray-500 text-[10px] uppercase font-bold block">Moisture Content Spec</span>
+                  <span className="font-bold text-brand-primary text-sm">{currentBatch?.moisturePct}% Max</span>
+                </div>
+                <div className="p-3 bg-gray-50 rounded border">
+                  <span className="text-gray-500 text-[10px] uppercase font-bold block">Max Broken Count</span>
+                  <span className="font-bold text-brand-dark text-sm">{currentBatch?.brokenPct}%</span>
+                </div>
+                <div className="p-3 bg-gray-50 rounded border">
+                  <span className="text-gray-500 text-[10px] uppercase font-bold block">Purity Rating</span>
+                  <span className="font-bold text-brand-dark text-sm">{currentBatch?.purityPct}%</span>
+                </div>
+              </div>
+
+              <div className="p-4 bg-emerald-50 text-emerald-950 rounded-lg border border-emerald-200 space-y-1">
+                <span className="font-bold block">Phytosanitary & Heavy Metals Clearance:</span>
+                <p className="text-[11px]">
+                  Tested negative for aflatoxins, salmonella, and heavy metals (lead/cadmium). Compliant with US FDA and EU food safety standards for Fox Nuts import.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex justify-between items-center pt-4 border-t">
+              <button
+                onClick={() => setShowSpecSheetModal(false)}
+                className="px-4 py-2 bg-gray-200 text-gray-800 rounded text-xs font-semibold"
+              >
+                Close Certificate
+              </button>
+              <button
+                onClick={() => window.print()}
+                className="px-6 py-2 bg-brand-gold text-brand-dark rounded text-xs font-bold hover:bg-brand-goldHover flex items-center gap-1.5 shadow"
+              >
+                <Printer className="w-4 h-4" /> Print / Save PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

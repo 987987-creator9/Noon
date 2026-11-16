@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { MapPin, Phone, Mail, Globe, ShieldCheck, ArrowRight, MessageSquare } from 'lucide-react';
+import { MapPin, Phone, Mail, Globe, ShieldCheck, ArrowRight, MessageSquare, Building2 } from 'lucide-react';
 import { BusinessSettings } from '@/types';
 
 interface FooterProps {
@@ -10,30 +10,37 @@ interface FooterProps {
 }
 
 export default function Footer({ settings }: FooterProps) {
+  const cleanWhatsapp = settings.whatsappNumber.replace(/[^0-9]/g, '');
+
   return (
     <footer className="bg-brand-dark text-amber-100/90 pt-16 pb-8 border-t-4 border-brand-gold no-print">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          {/* Col 1: Brand & Origin */}
+          {/* Col 1: Brand & Corporate Entity */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-brand-gold flex items-center justify-center font-serif text-brand-dark font-bold text-xl">
-                M
+              <div className="w-10 h-10 rounded-full bg-brand-gold flex items-center justify-center font-serif text-brand-dark font-bold text-2xl shadow-md">
+                N
               </div>
-              <span className="font-serif text-2xl font-bold text-amber-50">
-                {settings.brandName}
-              </span>
+              <div>
+                <span className="font-serif text-2xl font-bold text-amber-50 block">
+                  NOON
+                </span>
+                <span className="text-[10px] text-brand-gold font-bold uppercase tracking-wider block -mt-1">
+                  Brand of Bharat Traders
+                </span>
+              </div>
             </div>
             <p className="text-xs text-amber-200/80 leading-relaxed">
-              {settings.companyTagline}
+              Noon is the premier international B2B export brand for raw Indian Fox Nuts (Makhana), owned and operated by Bharat Traders.
             </p>
-            <div className="p-3 bg-brand-primary/40 rounded border border-brand-primary/60 space-y-1.5 text-xs">
-              <div className="flex items-center gap-2 text-brand-gold font-medium">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Verified Indian Origin Processor</span>
+            <div className="p-3.5 bg-brand-primary/40 rounded-lg border border-brand-primary/60 space-y-2 text-xs">
+              <div className="flex items-center gap-2 text-brand-gold font-bold">
+                <Building2 className="w-4 h-4" />
+                <span>Bharat Traders (Registered Entity)</span>
               </div>
-              <p className="text-[11px] text-amber-200/70">
-                Direct export sourcing from Bihar’s primary Makhana growing belt (Mithila Region).
+              <p className="text-[11px] text-amber-200/70 leading-normal">
+                All legal contracts, export documentation, phytosanitary filings, and billing are executed under <strong>Bharat Traders</strong>.
               </p>
             </div>
           </div>
@@ -72,7 +79,7 @@ export default function Footer({ settings }: FooterProps) {
             </ul>
           </div>
 
-          {/* Col 3: Export & Logistics */}
+          {/* Col 3: Export & Wholesale */}
           <div>
             <h3 className="font-serif text-lg text-white font-semibold mb-4 pb-2 border-b border-brand-primary/50 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-brand-gold"></span> Export & Wholesale
@@ -106,15 +113,18 @@ export default function Footer({ settings }: FooterProps) {
             </ul>
           </div>
 
-          {/* Col 4: Business Contact & Export Headquarters */}
+          {/* Col 4: Business Contact & Registered Headquarters */}
           <div className="space-y-3">
             <h3 className="font-serif text-lg text-white font-semibold mb-4 pb-2 border-b border-brand-primary/50 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-brand-gold"></span> Contact Exporter
+              <span className="w-2 h-2 rounded-full bg-brand-gold"></span> Registered Export Desk
             </h3>
             <div className="space-y-2.5 text-xs text-amber-200/80">
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-brand-gold shrink-0 mt-0.5" />
-                <span>{settings.officeAddress}</span>
+                <div>
+                  <strong className="text-white block">Bharat Traders</strong>
+                  <span>{settings.officeAddress}</span>
+                </div>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-brand-gold shrink-0" />
@@ -130,30 +140,29 @@ export default function Footer({ settings }: FooterProps) {
               </div>
               <div className="flex items-center gap-2">
                 <Globe className="w-4 h-4 text-brand-gold shrink-0" />
-                <span>Origin Hub: {settings.businessOrigin}</span>
+                <span>Harvest Belt: {settings.businessOrigin}</span>
               </div>
             </div>
 
             <a
-              href={`https://wa.me/${settings.whatsappNumber.replace(/[^0-9]/g, '')}`}
+              href={`https://wa.me/${cleanWhatsapp}?text=Hello Noon / Bharat Traders, I am interested in wholesale Makhana export inquiry.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 w-full mt-3 py-2 px-4 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs transition-colors shadow-md"
+              className="inline-flex items-center justify-center gap-2 w-full mt-3 py-2 px-4 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-colors shadow-md"
             >
               <MessageSquare className="w-4 h-4" />
-              Direct WhatsApp Enquiry
+              Direct WhatsApp Inquiry
             </a>
           </div>
         </div>
 
-        {/* Bottom copyright & admin access */}
+        {/* Bottom copyright */}
         <div className="pt-8 border-t border-brand-primary/40 flex flex-col md:flex-row justify-between items-center text-xs text-amber-200/60 gap-4">
-          <p>© {new Date().getFullYear()} {settings.brandName}. All rights reserved. B2B International Export Showroom.</p>
-          <div className="flex items-center gap-6">
-            <Link href="/buyer" className="hover:text-brand-gold">Buyer Portal</Link>
-            <Link href="/admin" className="hover:text-brand-gold flex items-center gap-1 text-amber-300">
-              <ShieldCheck className="w-3.5 h-3.5 text-brand-gold" /> Admin Dashboard
-            </Link>
+          <p>© {new Date().getFullYear()} Noon (Brand of Bharat Traders). All rights reserved. B2B International Export Showroom.</p>
+          <div className="flex items-center gap-4">
+            <a href={`mailto:${settings.contactEmail}`} className="hover:text-brand-gold flex items-center gap-1 text-amber-300">
+              <Mail className="w-3.5 h-3.5 text-brand-gold" /> {settings.contactEmail}
+            </a>
           </div>
         </div>
       </div>

@@ -3,15 +3,16 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Package, CheckCircle2 } from 'lucide-react';
-import { getStoredProducts, getStoredSamples, saveStoredSamples } from '@/lib/store';
-import { Product, SampleRequest } from '@/types';
+import { Package, CheckCircle2, MessageSquare, Mail } from 'lucide-react';
+import { getStoredProducts, getStoredSettings } from '@/lib/store';
+import { Product, BusinessSettings } from '@/types';
 
 function RequestSampleContent() {
   const searchParams = useSearchParams();
   const preselectedProductId = searchParams.get('productId') || '';
   const preselectedBatchId = searchParams.get('batchId') || '';
 
+  const [settings, setSettings] = useState<BusinessSettings>(getStoredSettings());
   const [products, setProducts] = useState<Product[]>([]);
   const [selectedProductId, setSelectedProductId] = useState<string>(preselectedProductId);
   const [selectedBatchId, setSelectedBatchId] = useState<string>(preselectedBatchId);
@@ -28,9 +29,10 @@ function RequestSampleContent() {
     additionalNotes: '',
   });
 
-  const [submittedRequest, setSubmittedRequest] = useState<SampleRequest | null>(null);
+  const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
 
   useEffect(() => {
+    setSettings(getStoredSettings());
     const loaded = getStoredProducts();
     setProducts(loaded);
     if (!selectedProductId && loaded.length > 0) {
@@ -40,81 +42,64 @@ function RequestSampleContent() {
 
   const activeProduct = products.find((p) => p.id === selectedProductId) || products[0];
   const activeBatch = activeProduct?.batches.find((b) => b.id === selectedBatchId) || activeProduct?.batches[0];
+  const cleanWhatsapp = settings.whatsappNumber.replace(/[^0-9]/g, '');
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const generateText = () => {
+    return `PAID SAMPLE EVALUATION REQUEST\n\nBuyer: ${formData.buyerName}\nCompany: ${formData.companyName}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nCountry: ${formData.country}\nDelivery Address: ${formData.deliveryAddress}\n\nProduct: ${activeProduct?.name || ''} (${activeProduct?.sutaSize || ''} - ${activeProduct?.quality || ''})\nBatch Ref: ${activeBatch?.batchNumber || 'Standard Batch'}\nSample Qty: ${formData.sampleQtyKg} kg\nPackaging: ${formData.packagingPreference}\nNotes: ${formData.additionalNotes || 'None'}`;
+  };
 
-    const requestNumber = `SMP-2025-${Math.floor(1000 + Math.random() * 9000)}`;
+  const handleSendWhatsApp = () => {
+    if (!formData.buyerName || !formData.companyName) {
+      alert('Please fill in your name and company name.');
+      return;
+    }
+    const text = generateText();
+    window.open(`https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(text)}`, '_blank');
+    setSubmittedMessage(text);
+  };
 
-    const newRequest: SampleRequest = {
-      id: `sr-${Date.now()}`,
-      requestNumber,
-      buyerName: formData.buyerName,
-      companyName: formData.companyName,
-      email: formData.email,
-      phone: formData.phone,
-      country: formData.country,
-      deliveryAddress: formData.deliveryAddress,
-      productId: activeProduct?.id || 'unknown',
-      productName: activeProduct?.name || 'Makhana Sample',
-      sutaSize: activeProduct?.sutaSize || '5 Suta',
-      quality: activeProduct?.quality || 'Regular',
-      batchId: activeBatch?.id,
-      sampleQtyKg: Number(formData.sampleQtyKg),
-      packagingPreference: formData.packagingPreference,
-      additionalNotes: formData.additionalNotes,
-      status: 'PENDING',
-      createdAt: new Date().toISOString(),
-    };
-
-    const existing = getStoredSamples();
-    saveStoredSamples([newRequest, ...existing]);
-    setSubmittedRequest(newRequest);
+  const handleSendEmail = () => {
+    if (!formData.buyerName || !formData.companyName) {
+      alert('Please fill in your name and company name.');
+      return;
+    }
+    const text = generateText();
+    const mailtoUrl = `mailto:${settings.contactEmail}?subject=${encodeURIComponent(`Sample Evaluation Request from ${formData.companyName}`)}&body=${encodeURIComponent(text)}`;
+    window.location.href = mailtoUrl;
+    setSubmittedMessage(text);
   };
 
   return (
     <>
-      {submittedRequest ? (
+      {submittedMessage ? (
         <div className="bg-white p-8 rounded-2xl border border-brand-gold shadow-xl text-center space-y-6">
           <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-10 h-10" />
           </div>
 
           <div className="space-y-2">
-            <h2 className="font-serif text-2xl font-bold text-brand-dark">Sample Request Submitted!</h2>
-            <p className="text-xs text-gray-600">Your unique tracking request number is:</p>
-            <div className="inline-block px-4 py-2 rounded bg-brand-dark text-brand-gold font-serif font-bold text-lg">
-              {submittedRequest.requestNumber}
-            </div>
+            <h2 className="font-serif text-2xl font-bold text-brand-dark">Sample Request Dispatched!</h2>
+            <p className="text-xs text-gray-600">Your evaluation request has been generated and sent to our export team.</p>
           </div>
 
-          <div className="p-4 bg-brand-ivory rounded-xl border border-amber-900/10 text-xs text-left max-w-md mx-auto space-y-2">
-            <div>Product: <strong>{submittedRequest.productName}</strong></div>
-            <div>Suta Size: <strong>{submittedRequest.sutaSize}</strong> ({submittedRequest.quality})</div>
-            <div>Sample Weight: <strong>{submittedRequest.sampleQtyKg} kg</strong></div>
-            <div>Delivery Address: <strong>{submittedRequest.deliveryAddress}, {submittedRequest.country}</strong></div>
-            <div>Status: <span className="bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded text-[10px]">PENDING ADMIN REVIEW</span></div>
+          <div className="p-4 bg-brand-ivory rounded-xl border border-amber-900/10 text-xs text-left max-w-md mx-auto space-y-2 whitespace-pre-wrap">
+            {submittedMessage}
           </div>
-
-          <p className="text-xs text-gray-500">
-            Our export desk will review your request, calculate air express freight charges, and send invoice instructions to <strong>{submittedRequest.email}</strong>.
-          </p>
 
           <div className="flex justify-center gap-4 pt-2">
             <button
-              onClick={() => setSubmittedRequest(null)}
+              onClick={() => setSubmittedMessage(null)}
               className="px-4 py-2 bg-brand-primary text-amber-100 text-xs font-semibold rounded"
             >
               Submit Another Request
             </button>
-
-            <Link href="/buyer" className="px-4 py-2 bg-brand-dark text-brand-gold text-xs font-semibold rounded">
-              View Status in Buyer Portal →
+            <Link href="/" className="px-4 py-2 bg-brand-dark text-brand-gold text-xs font-semibold rounded">
+              Back to Homepage →
             </Link>
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl border border-amber-900/10 shadow-sm space-y-6">
+        <form onSubmit={(e) => e.preventDefault()} className="bg-white p-8 rounded-2xl border border-amber-900/10 shadow-sm space-y-6">
           <h2 className="font-serif text-lg font-bold text-brand-dark border-b border-gray-100 pb-3">
             Sample Product & Delivery Details
           </h2>
@@ -263,12 +248,25 @@ function RequestSampleContent() {
             ></textarea>
           </div>
 
-          <button
-            type="submit"
-            className="w-full py-4 rounded bg-brand-dark text-brand-gold font-bold text-xs hover:bg-brand-primary transition-colors shadow-lg"
-          >
-            Submit Paid Sample Request
-          </button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs font-bold">
+            <button
+              type="button"
+              onClick={handleSendWhatsApp}
+              className="py-4 rounded bg-emerald-600 text-white hover:bg-emerald-500 transition-colors shadow-lg flex items-center justify-center gap-2"
+            >
+              <MessageSquare className="w-4 h-4" />
+              Request Sample via WhatsApp
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSendEmail}
+              className="py-4 rounded bg-brand-gold text-brand-dark hover:bg-brand-goldHover transition-colors shadow-lg flex items-center justify-center gap-2"
+            >
+              <Mail className="w-4 h-4" />
+              Request Sample via Email
+            </button>
+          </div>
         </form>
       )}
     </>
@@ -287,7 +285,7 @@ export default function RequestSamplePage() {
           Request Actual Makhana Batch Samples
         </h1>
         <p className="text-gray-600 text-xs max-w-xl mx-auto leading-relaxed">
-          Evaluate size uniformity, moisture, and crispness prior to container bulk purchases. Samples are dispatched door-to-door via DHL / FedEx air express courier.
+          Evaluate size uniformity, moisture, and crispness prior to container bulk purchases. Dispatched directly via DHL / FedEx air express.
         </p>
       </div>
 

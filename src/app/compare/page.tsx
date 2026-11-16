@@ -181,7 +181,7 @@ export default function ComparePage() {
                   const b = prod.batches[0];
                   return (
                     <td key={prod.id} className="p-4 font-bold text-brand-primary">
-                      {b ? `${b.moisturePct}%` : '8.0% Max'}
+                      {b ? `${b.moisturePct}%` : '0.0%'}
                     </td>
                   );
                 })}
@@ -194,7 +194,7 @@ export default function ComparePage() {
                   const b = prod.batches[0];
                   return (
                     <td key={prod.id} className="p-4 font-semibold text-gray-800">
-                      {b ? `${b.brokenPct}%` : '3.0% Max'}
+                      {b ? `${b.brokenPct}%` : '0.99% Max'}
                     </td>
                   );
                 })}
