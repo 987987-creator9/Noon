@@ -36,7 +36,7 @@ export default function RootLayout({
     description: 'Processor & Global Wholesale Exporter of Raw Indian Fox Nuts (Euryale Ferox).',
     url: 'https://royalmakhana.com',
     telephone: '+919202248120',
-    email: 'noreply@bharatraders.com',
+    email: 'contact@bharatraders.com',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Khari Baoli',

@@ -5,7 +5,7 @@ export const initialBusinessSettings: BusinessSettings = {
   companyTagline: 'Global Wholesale Brand of Raw Indian Fox Nuts (Euryale Ferox) • Operated by Bharat Traders',
   logoUrl: '/images/WhatsApp Image 2026-11-16 at 12.39.26.jpeg',
   businessOrigin: 'Mithila Agricultural Region, Bihar, India',
-  contactEmail: 'noreply@bharatraders.com',
+  contactEmail: 'contact@bharatraders.com',
   contactPhone: '+91 9202248120',
   whatsappNumber: '+91 9202248120',
   officeAddress: 'Khari Baoli, Delhi, India- 110006',
