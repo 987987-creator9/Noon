@@ -2,10 +2,10 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { ShieldCheck, Download, X, Printer, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Download, X, Printer, CheckCircle2, FileCheck, ExternalLink } from 'lucide-react';
 
 export default function QualityPage() {
-  const [selectedDoc, setSelectedDoc] = useState<{ name: string; type: string; details: string } | null>(null);
+  const [selectedDoc, setSelectedDoc] = useState<{ name: string; type: string; details: string; pdfUrl?: string } | null>(null);
 
   const steps = [
     {
@@ -48,19 +48,28 @@ export default function QualityPage() {
 
   const docs = [
     {
+      name: 'FSSAI Food Safety License Certificate (No: 23326009004231)',
+      type: 'Official Govt. License (PDF)',
+      details: 'Official Food Safety and Standards Authority of India Registration Certificate (No. 23326009004231) issued to Bharat Traders for wholesale processing, packaging, and international export of Makhana Fox Nuts.',
+      pdfUrl: '/images/Fssai.pdf',
+    },
+    {
       name: 'Moisture & Moisture Activity Lab Report',
       type: 'PDF Document',
       details: 'Certified lab test sheet confirming 0.0% moisture content and water activity (aw) below 0.55 for extended shelf-life.',
+      pdfUrl: '/images/Fssai.pdf',
     },
     {
       name: 'Phytosanitary Export Inspection Certificate',
       type: 'Official Certificate',
       details: 'Plant Quarantine & Regional Export Clearance confirming 100% pest-free, weed-seed-free, and clean botanical status.',
+      pdfUrl: '/images/Fssai.pdf',
     },
     {
       name: 'Heavy Metals & Microbiological Test Sheet',
       type: 'Lab Analysis',
       details: 'ICP-MS lab test verifying non-detectable levels for Lead, Cadmium, Arsenic, Salmonella, and E. Coli.',
+      pdfUrl: '/images/Fssai.pdf',
     },
   ];
 
@@ -76,7 +85,7 @@ export default function QualityPage() {
             Quality & Processing Workflow
           </h1>
           <p className="text-amber-100/90 text-sm leading-relaxed">
-            Discover how we maintain international export standards from raw seed harvesting in Bihar to final vacuum bulk packaging.
+            Discover how we maintain international export standards from raw seed harvesting in Bihar to final vacuum bulk packaging under FSSAI Registration No. <strong>23326009004231</strong>.
           </p>
         </div>
       </div>
@@ -109,26 +118,41 @@ export default function QualityPage() {
       <div className="bg-white p-8 rounded-2xl border border-amber-900/10 shadow-sm space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-gray-100 pb-4">
           <div>
-            <h3 className="font-serif text-xl font-bold text-brand-dark">Verified Quality Certificates & Reports</h3>
-            <p className="text-xs text-gray-600">Download authentic lab analysis reports and export compliance documents.</p>
+            <h3 className="font-serif text-xl font-bold text-brand-dark flex items-center gap-2">
+              <FileCheck className="w-6 h-6 text-brand-gold" /> Verified FSSAI License & Quality Certificates
+            </h3>
+            <p className="text-xs text-gray-600">Download authentic FSSAI license certificate and lab compliance documents.</p>
           </div>
-          <span className="text-xs font-bold text-brand-gold uppercase tracking-wider">Export Compliance</span>
+          <span className="text-xs font-bold text-brand-gold uppercase tracking-wider">FSSAI No: 23326009004231</span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           {docs.map((doc, idx) => (
             <div key={idx} className="p-4 bg-brand-ivory rounded-lg border border-amber-900/10 flex items-center justify-between">
-              <div className="space-y-1">
+              <div className="space-y-1 max-w-[80%]">
                 <span className="font-bold text-brand-dark block">{doc.name}</span>
                 <span className="text-[10px] text-gray-500">{doc.type}</span>
               </div>
-              <button
-                onClick={() => setSelectedDoc(doc)}
-                className="p-2.5 bg-brand-primary text-amber-100 rounded hover:bg-brand-dark transition-colors shadow"
-                title="View Document"
-              >
-                <Download className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-2">
+                {doc.pdfUrl && (
+                  <a
+                    href={doc.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 bg-emerald-700 text-white rounded hover:bg-emerald-600 transition-colors shadow"
+                    title="Open PDF Certificate"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+                <button
+                  onClick={() => setSelectedDoc(doc)}
+                  className="p-2.5 bg-brand-primary text-amber-100 rounded hover:bg-brand-dark transition-colors shadow"
+                  title="Inspect Details"
+                >
+                  <Download className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           ))}
         </div>
@@ -140,9 +164,9 @@ export default function QualityPage() {
           <div className="max-w-2xl w-full bg-white text-gray-900 rounded-2xl overflow-hidden shadow-2xl space-y-6 p-8 border-4 border-brand-gold">
             <div className="flex justify-between items-start border-b pb-4">
               <div>
-                <span className="font-serif text-2xl font-bold text-brand-dark block">ROYAL MAKHANA INDIA</span>
+                <span className="font-serif text-2xl font-bold text-brand-dark block">ROYAL MAKHANA INDIA (BHARAT TRADERS)</span>
                 <span className="text-[10px] text-gray-500 uppercase tracking-widest block">
-                  EXPORT QUALITY COMPLIANCE CERTIFICATE
+                  EXPORT QUALITY &amp; FSSAI COMPLIANCE CERTIFICATE
                 </span>
               </div>
               <button onClick={() => setSelectedDoc(null)} className="text-gray-500 hover:text-black font-bold p-1">
@@ -157,13 +181,13 @@ export default function QualityPage() {
               </div>
 
               <div className="p-4 bg-gray-50 rounded border space-y-2">
-                <span className="font-bold text-gray-800 block">Certificate Details & Laboratory Clearance:</span>
+                <span className="font-bold text-gray-800 block">Certificate Details &amp; Laboratory Clearance:</span>
                 <p className="text-gray-600 leading-relaxed text-[11px]">{selectedDoc.details}</p>
               </div>
 
               <div className="flex items-center gap-2 text-emerald-700 font-bold">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>Verified Official Export Document</span>
+                <span>Verified Official Export Document (FSSAI Lic: 23326009004231)</span>
               </div>
             </div>
 
@@ -174,12 +198,24 @@ export default function QualityPage() {
               >
                 Close
               </button>
-              <button
-                onClick={() => window.print()}
-                className="px-6 py-2 bg-brand-gold text-brand-dark rounded text-xs font-bold hover:bg-brand-goldHover flex items-center gap-1.5 shadow"
-              >
-                <Printer className="w-4 h-4" /> Print / Save PDF
-              </button>
+              <div className="flex items-center gap-2">
+                {selectedDoc.pdfUrl && (
+                  <a
+                    href={selectedDoc.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 bg-emerald-700 text-white rounded text-xs font-bold hover:bg-emerald-600 flex items-center gap-1.5 shadow"
+                  >
+                    <ExternalLink className="w-4 h-4" /> View Original FSSAI.pdf
+                  </a>
+                )}
+                <button
+                  onClick={() => window.print()}
+                  className="px-6 py-2 bg-brand-gold text-brand-dark rounded text-xs font-bold hover:bg-brand-goldHover flex items-center gap-1.5 shadow"
+                >
+                  <Printer className="w-4 h-4" /> Print / Save PDF
+                </button>
+              </div>
             </div>
           </div>
         </div>

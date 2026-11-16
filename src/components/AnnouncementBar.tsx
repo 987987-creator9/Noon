@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Globe, Phone, Mail, Award, Building2 } from 'lucide-react';
+import { Globe, Phone, Mail, Award, Building2, ShieldCheck } from 'lucide-react';
 import { BusinessSettings } from '@/types';
 
 interface AnnouncementBarProps {
@@ -18,7 +18,11 @@ export default function AnnouncementBar({ settings }: AnnouncementBarProps) {
           </span>
           <span className="text-amber-200/50">•</span>
           <span className="flex items-center gap-1 text-amber-100 font-medium">
-            <Building2 className="w-3.5 h-3.5 text-brand-gold" /> A Brand of Bharat Traders (Registered Corporate Entity)
+            <Building2 className="w-3.5 h-3.5 text-brand-gold" /> A Brand of Bharat Traders
+          </span>
+          <span className="text-amber-200/50">•</span>
+          <span className="flex items-center gap-1 text-emerald-300 font-semibold">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> FSSAI Reg. No: 23326009004231
           </span>
           <span className="hidden lg:inline text-amber-200/40">|</span>
           <span className="hidden lg:flex items-center gap-1 text-[11px] text-amber-200/80">

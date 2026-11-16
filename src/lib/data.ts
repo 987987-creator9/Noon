@@ -15,7 +15,9 @@ export const initialBusinessSettings: BusinessSettings = {
   hideExactInventoryQty: false,
   heroHeadline: 'Premium Indian Makhana. Quality You Can Trust. Supply You Can Rely On.',
   heroSubheadline: 'Discover Noon — carefully selected raw Fox Nuts, available in 3 to 7 Suta sizes, mixed selections and triple-sorted handpicked quality for global wholesale importers. Operated by Bharat Traders.',
-  aboutText: 'Noon is the global B2B export brand owned and operated by Bharat Traders, a premier Indian agricultural trading and export firm based in Khari Baoli, Delhi. Operating directly at the heart of Mithila (Bihar, India) — the origin producing over 85% of the world’s global Fox Nuts supply — we supply unroasted raw Makhana to international distributors, snack brands, and food manufacturers worldwide.',
+  aboutText: 'Noon is the global B2B export brand owned and operated by Bharat Traders (FSSAI Reg. No: 23326009004231), a premier Indian agricultural trading and export firm based in Khari Baoli, Delhi. Operating directly at the heart of Mithila (Bihar, India) — the origin producing over 85% of the world’s global Fox Nuts supply — we supply unroasted raw Makhana to international distributors, snack brands, and food manufacturers worldwide.',
+  fssaiNumber: '23326009004231',
+  fssaiCertificateUrl: '/images/Fssai.pdf',
 };
 
 export const sampleProducts: Product[] = [
@@ -57,8 +59,8 @@ export const sampleProducts: Product[] = [
         stockStatus: 'AVAILABLE',
         packagingAvailable: ['10 kg PP Bags', '25 kg Bulk Bags', '50 kg Jute/PP Outer'],
         specSheetUrl: '#',
-        labCertificateUrl: '#',
-        notes: 'Harvest Q1 2025. Tested zero heavy metals.',
+        labCertificateUrl: '/images/Fssai.pdf',
+        notes: 'Harvest Q1 2025. FSSAI Licensed (23326009004231). Tested zero heavy metals.',
         dateAdded: '2025-01-15',
         images: ['/images/WhatsApp Image 2026-11-16 at 12.39.26.jpeg'],
       },

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { MapPin, Phone, Mail, Globe, ShieldCheck, ArrowRight, MessageSquare, Building2 } from 'lucide-react';
+import { MapPin, Phone, Mail, Globe, ShieldCheck, ArrowRight, MessageSquare, Building2, FileCheck } from 'lucide-react';
 import { BusinessSettings } from '@/types';
 
 interface FooterProps {
@@ -42,6 +42,19 @@ export default function Footer({ settings }: FooterProps) {
               <p className="text-[11px] text-amber-200/70 leading-normal">
                 All legal contracts, export documentation, phytosanitary filings, and billing are executed under <strong>Bharat Traders</strong>.
               </p>
+              <div className="pt-1.5 border-t border-brand-primary/60 flex items-center justify-between text-[11px]">
+                <span className="flex items-center gap-1 text-emerald-300 font-semibold">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> FSSAI: 23326009004231
+                </span>
+                <a
+                  href="/images/Fssai.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-brand-gold font-bold hover:underline flex items-center gap-1"
+                >
+                  <FileCheck className="w-3 h-3" /> View Certificate (PDF)
+                </a>
+              </div>
             </div>
           </div>
 
@@ -82,7 +95,7 @@ export default function Footer({ settings }: FooterProps) {
           {/* Col 3: Export & Wholesale */}
           <div>
             <h3 className="font-serif text-lg text-white font-semibold mb-4 pb-2 border-b border-brand-primary/50 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-brand-gold"></span> Export & Wholesale
+              <span className="w-2 h-2 rounded-full bg-brand-gold"></span> Export & Quality Compliance
             </h3>
             <ul className="space-y-2.5 text-xs">
               <li>
@@ -92,7 +105,7 @@ export default function Footer({ settings }: FooterProps) {
               </li>
               <li>
                 <Link href="/quality" className="hover:text-brand-gold transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-brand-gold" /> Quality Control & Moisture Testing
+                  <ArrowRight className="w-3 h-3 text-brand-gold" /> Quality Control & FSSAI Certification
                 </Link>
               </li>
               <li>
@@ -158,10 +171,10 @@ export default function Footer({ settings }: FooterProps) {
 
         {/* Bottom copyright */}
         <div className="pt-8 border-t border-brand-primary/40 flex flex-col md:flex-row justify-between items-center text-xs text-amber-200/60 gap-4">
-          <p>© {new Date().getFullYear()} Noon (Brand of Bharat Traders). All rights reserved. B2B International Export Showroom.</p>
+          <p>© {new Date().getFullYear()} Noon (Brand of Bharat Traders • FSSAI Reg. No: 23326009004231). All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <a href={`mailto:${settings.contactEmail}`} className="hover:text-brand-gold flex items-center gap-1 text-amber-300">
-              <Mail className="w-3.5 h-3.5 text-brand-gold" /> {settings.contactEmail}
+            <a href="/images/Fssai.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-brand-gold flex items-center gap-1 text-emerald-300">
+              <FileCheck className="w-3.5 h-3.5 text-emerald-400" /> FSSAI License: 23326009004231
             </a>
           </div>
         </div>
