@@ -94,5 +94,6 @@ export interface BusinessSettings {
   heroSubheadline: string;
   aboutText: string;
   fssaiNumber?: string;
+  gstin?: string;
   fssaiCertificateUrl?: string;
 }

@@ -67,7 +67,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
     setZoomStyle({ display: 'none' });
   };
 
-  const whatsappInquiryText = `Hello Royal Makhana Export Desk,\n\nI am inspecting product batch ${currentBatch?.batchNumber || ''} (${product.name}).\nSuta Size: ${product.sutaSize}\nQuality: ${product.quality}\nMoisture Spec: ${currentBatch?.moisturePct}%\nMM Range: ${currentBatch?.exactMmRange}\n\nPlease share wholesale pricing and freight quotes.`;
+  const whatsappInquiryText = `Hello Noon by Bharat Traders Export Desk,\n\nI am inspecting product batch ${currentBatch?.batchNumber || ''} (${product.name}).\nSuta Size: ${product.sutaSize}\nQuality: ${product.quality}\nMoisture: maximum ${currentBatch?.moisturePct}%\nMM Range: ${currentBatch?.exactMmRange}\n\nPlease share wholesale pricing and freight quotes.`;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
@@ -130,16 +130,16 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               <div className="p-3 bg-white rounded border border-gray-200">
                 <span className="text-[10px] text-gray-500 uppercase font-bold block">20 FT FCL Payload</span>
                 <span className="font-serif font-bold text-brand-primary text-sm">
-                  {product.container20ftCapacityKg ? `${(product.container20ftCapacityKg / 1000).toFixed(1)} MT` : '3.0 Metric Tonnes'}
+                  {product.container20ftCapacityKg ? `${(product.container20ftCapacityKg / 1000).toFixed(1)} MT` : '1.8 Metric Tonnes'}
                 </span>
-                <span className="text-[10px] text-gray-500 block">~120 Bulk 25kg Bags</span>
+                <span className="text-[10px] text-gray-500 block">Bulk bags, final count in quotation</span>
               </div>
               <div className="p-3 bg-white rounded border border-gray-200">
                 <span className="text-[10px] text-gray-500 uppercase font-bold block">40 FT High Cube FCL</span>
                 <span className="font-serif font-bold text-brand-primary text-sm">
-                  {product.container40ftHqCapacityKg ? `${(product.container40ftHqCapacityKg / 1000).toFixed(1)} MT` : '7.2 Metric Tonnes'}
+                  {product.container40ftHqCapacityKg ? `${(product.container40ftHqCapacityKg / 1000).toFixed(1)} MT` : '4.2 Metric Tonnes'}
                 </span>
-                <span className="text-[10px] text-gray-500 block">~290 Bulk 25kg Bags</span>
+                <span className="text-[10px] text-gray-500 block">Bulk bags, final count in quotation</span>
               </div>
             </div>
           </div>
@@ -211,7 +211,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                         </span>
                       </div>
                       <div className="text-[10px] opacity-80">
-                        MM Range: {batch.exactMmRange} | Moisture: {batch.moisturePct}%
+                        MM Range: {batch.exactMmRange} | Moisture: max {batch.moisturePct}%
                       </div>
                     </button>
                   );
@@ -225,7 +225,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
             <div className="bg-white p-5 rounded-xl border border-amber-900/10 space-y-4 shadow-sm">
               <h3 className="font-serif text-sm font-bold text-brand-dark flex items-center justify-between border-b border-gray-100 pb-2">
                 <span>Verified Quality Specifications ({currentBatch.batchNumber})</span>
-                <span className="text-xs text-brand-gold font-bold uppercase">Lab Certified Batch</span>
+                <span className="text-xs text-brand-gold font-bold uppercase">Batch Specification</span>
               </h3>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs">
@@ -234,7 +234,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                   <span className="font-bold text-brand-dark">{currentBatch.exactMmRange}</span>
                 </div>
                 <div className="bg-brand-light p-2.5 rounded">
-                  <span className="block text-[9px] text-gray-500 uppercase font-bold">Moisture Content</span>
+                  <span className="block text-[9px] text-gray-500 uppercase font-bold">Moisture (max)</span>
                   <span className="font-bold text-brand-primary">{currentBatch.moisturePct}%</span>
                 </div>
                 <div className="bg-brand-light p-2.5 rounded">
@@ -257,7 +257,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                   <span className="font-semibold text-gray-800">{currentBatch.poppingExpansionRatio ?? '1:14'}</span>
                 </div>
                 <div className="bg-white p-2 rounded border border-gray-200">
-                  <span className="block text-[9px] text-gray-500 uppercase font-bold">Purity Specification</span>
+                  <span className="block text-[9px] text-gray-500 uppercase font-bold">Purity (min)</span>
                   <span className="font-semibold text-gray-800">{currentBatch.purityPct}%</span>
                 </div>
               </div>
@@ -358,7 +358,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                   <span className="font-bold text-brand-dark text-sm">{currentBatch?.brokenPct}%</span>
                 </div>
                 <div className="p-3 bg-gray-50 rounded border">
-                  <span className="text-gray-500 text-[10px] uppercase font-bold block">Purity Rating</span>
+                  <span className="text-gray-500 text-[10px] uppercase font-bold block">Purity (min)</span>
                   <span className="font-bold text-brand-dark text-sm">{currentBatch?.purityPct}%</span>
                 </div>
               </div>

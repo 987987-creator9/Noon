@@ -24,7 +24,7 @@ function RequestSampleContent() {
     phone: '',
     country: '',
     deliveryAddress: '',
-    sampleQtyKg: 1,
+    sampleQty: '200g',
     packagingPreference: 'Vacuum Sealed Sample Pouches',
     additionalNotes: '',
   });
@@ -45,7 +45,7 @@ function RequestSampleContent() {
   const cleanWhatsapp = settings.whatsappNumber.replace(/[^0-9]/g, '');
 
   const generateText = () => {
-    return `PAID SAMPLE EVALUATION REQUEST\n\nBuyer: ${formData.buyerName}\nCompany: ${formData.companyName}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nCountry: ${formData.country}\nDelivery Address: ${formData.deliveryAddress}\n\nProduct: ${activeProduct?.name || ''} (${activeProduct?.sutaSize || ''} - ${activeProduct?.quality || ''})\nBatch Ref: ${activeBatch?.batchNumber || 'Standard Batch'}\nSample Qty: ${formData.sampleQtyKg} kg\nPackaging: ${formData.packagingPreference}\nNotes: ${formData.additionalNotes || 'None'}`;
+    return `PAID SAMPLE EVALUATION REQUEST\n\nBuyer: ${formData.buyerName}\nCompany: ${formData.companyName}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nCountry: ${formData.country}\nDelivery Address: ${formData.deliveryAddress}\n\nProduct: ${activeProduct?.name || ''} (${activeProduct?.sutaSize || ''} - ${activeProduct?.quality || ''})\nBatch Ref: ${activeBatch?.batchNumber || 'Standard Batch'}\nSample Qty: ${formData.sampleQty} per grade\nPackaging: ${formData.packagingPreference}\nNotes: ${formData.additionalNotes || 'None'}`;
   };
 
   const handleSendWhatsApp = () => {
@@ -136,7 +136,7 @@ function RequestSampleContent() {
               >
                 {activeProduct?.batches.map((b) => (
                   <option key={b.id} value={b.id}>
-                    {b.batchNumber} (Moisture: {b.moisturePct}%, MM: {b.exactMmRange})
+                    {b.batchNumber} (Moisture: max {b.moisturePct}%, MM: {b.exactMmRange})
                   </option>
                 ))}
               </select>
@@ -145,15 +145,15 @@ function RequestSampleContent() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div>
-              <label className="block text-gray-700 font-bold mb-1">Sample Quantity (KG) *</label>
+              <label className="block text-gray-700 font-bold mb-1">Sample Quantity per Grade *</label>
               <select
-                value={formData.sampleQtyKg}
-                onChange={(e) => setFormData({ ...formData, sampleQtyKg: Number(e.target.value) })}
+                value={formData.sampleQty}
+                onChange={(e) => setFormData({ ...formData, sampleQty: e.target.value })}
                 className="w-full p-2.5 rounded border border-gray-300 focus:outline-none focus:border-brand-primary"
               >
-                <option value={1}>1 kg Sample Package</option>
-                <option value={2}>2 kg Sample Package</option>
-                <option value={5}>5 kg Sample Box</option>
+                <option value="200g">200g Sample (Standard)</option>
+                <option value="500g">500g Sample</option>
+                <option value="1kg">1 kg Sample</option>
               </select>
             </div>
 

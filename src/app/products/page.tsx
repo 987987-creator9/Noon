@@ -202,7 +202,7 @@ function ProductsContent() {
                   {primaryBatch && (
                     <div className="bg-brand-ivory p-3 rounded-lg border border-amber-900/10 grid grid-cols-3 gap-2 text-center text-xs">
                       <div>
-                        <span className="block text-[10px] text-gray-500 uppercase">Moisture</span>
+                        <span className="block text-[10px] text-gray-500 uppercase">Moisture (max)</span>
                         <span className="font-bold text-brand-primary">{primaryBatch.moisturePct}%</span>
                       </div>
                       <div>

@@ -3,9 +3,9 @@
 import { BusinessSettings, Product, MediaItem } from '@/types';
 import { initialBusinessSettings, sampleProducts, sampleMediaItems } from './data';
 
-const SETTINGS_KEY = 'makhana_settings';
-const PRODUCTS_KEY = 'makhana_products';
-const MEDIA_KEY = 'makhana_media';
+const SETTINGS_KEY = 'makhana_settings_v9';
+const PRODUCTS_KEY = 'makhana_products_v9';
+const MEDIA_KEY = 'makhana_media_v9';
 
 export function getStoredSettings(): BusinessSettings {
   if (typeof window === 'undefined') return initialBusinessSettings;

@@ -9,20 +9,20 @@ export default function ExportPage() {
 
   const tradeTerms = [
     {
-      term: 'Buyer Expense Responsibility Policy',
-      desc: "All costs and charges will be borne solely by the Buyer. The Supplier will not be responsible for paying any expenses, including inland transportation, export customs clearance, port loading, sea freight, shipping charges, maritime insurance, or any other related costs. All payments and associated expenses will be the Buyer's responsibility."
+      term: 'FOB Terms (Default)',
+      desc: "Prices are quoted FOB Indian port unless otherwise agreed in writing. Under FOB, the buyer pays international freight, marine insurance and destination charges. CIF can be quoted on request."
     },
     {
-      term: 'Supplier Logistics Management Policy',
-      desc: "Supplier will be responsible for arranging and managing the complete transportation and logistics process, including pickup, loading, and delivery of the goods from the Bihar processing warehouse to the buyer's designated location. All related arrangements and responsibilities will be handled by the supplier."
+      term: 'Advance Payment',
+      desc: "Standard terms: 50% advance by T/T to confirm the order, balance against Bill of Lading copy, or LC at sight as agreed in the proforma invoice. Dispatch is typically 7 to 15 working days after advance confirmation, confirmed in the quotation."
     },
     {
-      term: 'Advance Order Settlement & Container Stuffing',
-      desc: "Dispatch timelines and container loading at the Mithila processing hub are initiated upon verified receipt of advance payment funds as agreed per export invoice."
+      term: 'Packing and HS Code',
+      desc: "Raw popped makhana (fox nuts), HS Code 2008 19 21. Standard packing options are 10kg, 20kg and 25kg. Shelf life 9 to 12 months in sealed packing, stored cool and dry. The exact packing, load quantity and lead time are confirmed in the quotation."
     },
     {
-      term: 'Quality Verification & Phytosanitary Readiness',
-      desc: "The supplier issues certified lab analysis reports (0.0% Moisture, Heavy Metals) and Phytosanitary Clearance Certificates for every container dispatch prior to Indian port departure."
+      term: 'Quality and Shipment Documents',
+      desc: "Export specification: moisture maximum 8%, confirmed by the batch lab report shared before dispatch. Phytosanitary and other shipment certificates are issued per shipment as required by the destination country."
     }
   ];
 
@@ -38,7 +38,7 @@ export default function ExportPage() {
             Export & Wholesale Supply Capabilities
           </h1>
           <p className="text-amber-100/90 text-sm leading-relaxed">
-            Delivering container-load quantities of raw Indian Fox Nuts under our global export brand <strong>Noon</strong>, operated by registered corporate entity <strong>Bharat Traders</strong>.
+            Delivering container-load quantities of raw Indian Fox Nuts under our global export brand <strong>Noon</strong>, operated by <strong>Bharat Traders</strong>, Khari Baoli, Delhi, with origin and processing in the Mithila region of Bihar.
           </p>
         </div>
       </div>
@@ -49,16 +49,16 @@ export default function ExportPage() {
           <Building2 className="w-6 h-6 text-brand-gold" />
           <div>
             <h2 className="font-serif text-xl font-bold text-brand-dark">Corporate Entity & Brand Relationship</h2>
-            <p className="text-xs text-gray-500">Official legal structure and trademark ownership</p>
+            <p className="text-xs text-gray-500">How the company and brand names are used</p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
           <div className="p-5 bg-brand-ivory rounded-xl border border-amber-900/10 space-y-2">
-            <span className="text-[10px] font-bold text-brand-gold uppercase tracking-wider block">Registered Corporate Entity</span>
+            <span className="text-[10px] font-bold text-brand-gold uppercase tracking-wider block">Company</span>
             <h3 className="font-serif text-lg font-bold text-brand-dark">Bharat Traders</h3>
             <p className="text-gray-600 leading-relaxed text-[11px]">
-              <strong>Bharat Traders</strong> is the registered Indian corporate entity based at Khari Baoli, Delhi (110006). All commercial contracts, export proforma invoices, phytosanitary filings, customs documentations, and banking transactions are legally executed under Bharat Traders.
+              <strong>Bharat Traders</strong> is based at Khari Baoli, Delhi (110006). Quotations, proforma invoices and shipment documents are issued in the name agreed in the order confirmation.
             </p>
           </div>
 

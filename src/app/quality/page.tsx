@@ -12,37 +12,37 @@ export default function QualityPage() {
       num: '01',
       title: 'Wetland Raw Harvesting',
       desc: 'Raw Makhana seeds (Euryale Ferox) are harvested directly from natural freshwater ponds in Bihar’s Mithila region under sustainable agricultural practices.',
-      img: '/images/makhana-harvest.svg',
+      img: '/images/gallery/mithila-pond-harvest.webp',
     },
     {
       num: '02',
       title: 'Traditional Roasting & Shell Popping',
       desc: 'Seeds undergo controlled high-temperature roasting followed by manual shell cracking to yield white puffed Fox Nuts.',
-      img: '/images/makhana-pop.svg',
+      img: '/images/gallery/hero-fox-nuts.webp',
     },
     {
       num: '03',
       title: 'Aspiration Cleaning & Shell Debris Removal',
       desc: 'Machine blowers and pneumatic air aspirators eliminate loose shell fragments, residual dust, and micro-particles.',
-      img: '/images/aspiration-cleaner.svg',
+      img: '/images/gallery/hand-sorting.webp',
     },
     {
       num: '04',
       title: 'Precision Suta Sizing Decks',
-      desc: 'Vibratory mechanical screen decks separate raw pops strictly into 3 Suta (9-11mm), 4 Suta (12-13.5mm), 5 Suta (14-16mm), 6 Suta (16-18mm), and 7 Suta (18mm+) batches.',
-      img: '/images/grading-deck.svg',
+      desc: 'Vibratory mechanical screen decks separate raw pops strictly into 3 Suta (9-12mm), 4 Suta (12-15mm), 5 Suta (15-18mm), 6 Suta (18-21mm), and 7 Suta (21mm+) batches.',
+      img: '/images/gallery/mixed-size-tray.webp',
     },
     {
       num: '05',
       title: 'Triple-Sorted Handpicking Conveyor',
       desc: 'For our Handpicked grade, trained sorters manually inspect every pop on conveyor tables under 6500K daylight LED lights to remove discolored spots.',
-      img: '/images/handpicking-table.svg',
+      img: '/images/gallery/hand-sorting.webp',
     },
     {
       num: '06',
       title: 'Laboratory Quality Verification & Export Packaging',
-      desc: 'Each batch is tested for 0.0% moisture level, broken count under 0.99%, and packed into nitrogen-flushed 25kg bulk export poly bags.',
-      img: '/images/vacuum-packaging.svg',
+      desc: 'Each batch is checked against the agreed specification, including maximum 8% moisture, and packed in export bulk bags. The batch lab report is shared before dispatch.',
+      img: '/images/gallery/export-packing.webp',
     },
   ];
 
@@ -50,26 +50,23 @@ export default function QualityPage() {
     {
       name: 'FSSAI Food Safety License Certificate (No: 23326009004231)',
       type: 'Official Govt. License (PDF)',
-      details: 'Official Food Safety and Standards Authority of India Registration Certificate (No. 23326009004231) issued to Bharat Traders for wholesale processing, packaging, and international export of Makhana Fox Nuts.',
+      details: 'FSSAI registration certificate (No. 23326009004231) in the name of Bharat Traders. Please verify the current validity and scope from the document before placing an order.',
       pdfUrl: '/images/Fssai.pdf',
     },
     {
-      name: 'Moisture & Moisture Activity Lab Report',
-      type: 'PDF Document',
-      details: 'Certified lab test sheet confirming 0.0% moisture content and water activity (aw) below 0.55 for extended shelf-life.',
-      pdfUrl: '/images/Fssai.pdf',
+      name: 'Batch Lab Report (COA)',
+      type: 'Available per batch',
+      details: 'A lab report / certificate of analysis for the actual dispatch batch, including moisture (maximum 8%), is shared with the buyer before dispatch. It is not a generic website PDF.',
     },
     {
-      name: 'Phytosanitary Export Inspection Certificate',
-      type: 'Official Certificate',
-      details: 'Plant Quarantine & Regional Export Clearance confirming 100% pest-free, weed-seed-free, and clean botanical status.',
-      pdfUrl: '/images/Fssai.pdf',
+      name: 'Phytosanitary Certificate',
+      type: 'Issued per shipment',
+      details: 'Phytosanitary certification is applied for shipment by shipment, as required by the destination country. A copy is shared with the shipping documents.',
     },
     {
-      name: 'Heavy Metals & Microbiological Test Sheet',
-      type: 'Lab Analysis',
-      details: 'ICP-MS lab test verifying non-detectable levels for Lead, Cadmium, Arsenic, Salmonella, and E. Coli.',
-      pdfUrl: '/images/Fssai.pdf',
+      name: 'Heavy Metals & Microbiological Testing',
+      type: 'Available on request',
+      details: 'Heavy metals and microbiological testing can be arranged for the dispatch batch where the buyer or destination country requires it. Results are shared before dispatch.',
     },
   ];
 
@@ -85,7 +82,7 @@ export default function QualityPage() {
             Quality & Processing Workflow
           </h1>
           <p className="text-amber-100/90 text-sm leading-relaxed">
-            Discover how we maintain international export standards from raw seed harvesting in Bihar to final vacuum bulk packaging under FSSAI Registration No. <strong>23326009004231</strong>.
+            Discover how we maintain international export standards from raw seed harvesting in Bihar to final export bulk packaging under FSSAI Registration No. <strong>23326009004231</strong>.
           </p>
         </div>
       </div>
@@ -119,9 +116,9 @@ export default function QualityPage() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-gray-100 pb-4">
           <div>
             <h3 className="font-serif text-xl font-bold text-brand-dark flex items-center gap-2">
-              <FileCheck className="w-6 h-6 text-brand-gold" /> Verified FSSAI License & Quality Certificates
+              <FileCheck className="w-6 h-6 text-brand-gold" /> FSSAI Certificate & Order Documents
             </h3>
-            <p className="text-xs text-gray-600">Download authentic FSSAI license certificate and lab compliance documents.</p>
+            <p className="text-xs text-gray-600">Open the FSSAI certificate. Batch and shipment documents are shared for the actual order, not as generic PDFs.</p>
           </div>
           <span className="text-xs font-bold text-brand-gold uppercase tracking-wider">FSSAI No: 23326009004231</span>
         </div>
@@ -164,9 +161,9 @@ export default function QualityPage() {
           <div className="max-w-2xl w-full bg-white text-gray-900 rounded-2xl overflow-hidden shadow-2xl space-y-6 p-8 border-4 border-brand-gold">
             <div className="flex justify-between items-start border-b pb-4">
               <div>
-                <span className="font-serif text-2xl font-bold text-brand-dark block">ROYAL MAKHANA INDIA (BHARAT TRADERS)</span>
+                <span className="font-serif text-2xl font-bold text-brand-dark block">NOON BY BHARAT TRADERS</span>
                 <span className="text-[10px] text-gray-500 uppercase tracking-widest block">
-                  EXPORT QUALITY &amp; FSSAI COMPLIANCE CERTIFICATE
+                  EXPORT QUALITY &amp; DOCUMENTS
                 </span>
               </div>
               <button onClick={() => setSelectedDoc(null)} className="text-gray-500 hover:text-black font-bold p-1">
@@ -181,13 +178,13 @@ export default function QualityPage() {
               </div>
 
               <div className="p-4 bg-gray-50 rounded border space-y-2">
-                <span className="font-bold text-gray-800 block">Certificate Details &amp; Laboratory Clearance:</span>
+                <span className="font-bold text-gray-800 block">Document Details:</span>
                 <p className="text-gray-600 leading-relaxed text-[11px]">{selectedDoc.details}</p>
               </div>
 
               <div className="flex items-center gap-2 text-emerald-700 font-bold">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>Verified Official Export Document (FSSAI Lic: 23326009004231)</span>
+                <span>FSSAI Reg. No. 23326009004231. Batch documents are issued for the actual order.</span>
               </div>
             </div>
 
@@ -206,7 +203,7 @@ export default function QualityPage() {
                     rel="noopener noreferrer"
                     className="px-4 py-2 bg-emerald-700 text-white rounded text-xs font-bold hover:bg-emerald-600 flex items-center gap-1.5 shadow"
                   >
-                    <ExternalLink className="w-4 h-4" /> View Original FSSAI.pdf
+                    <ExternalLink className="w-4 h-4" /> View Document
                   </a>
                 )}
                 <button

@@ -44,6 +44,7 @@ export default function HomePage() {
   }, []);
 
   const cleanWhatsapp = settings.whatsappNumber.replace(/[^0-9]/g, '');
+  const estimatorProduct = products.find((product) => product.sutaSize === estimatorSuta && product.category === 'REGULAR');
 
   const handleInquirySubmit = (method: 'whatsapp' | 'email') => {
     if (!inquiryName || !inquiryCompany) {
@@ -51,7 +52,7 @@ export default function HomePage() {
       return;
     }
 
-    const textMsg = `Hello Royal Makhana Export Desk,\n\nName: ${inquiryName}\nCompany: ${inquiryCompany}\nEmail: ${inquiryEmail}\nCountry: ${inquiryCountry}\nRequirement: ${inquiryMessage || 'Wholesale Makhana Quote Request'}`;
+    const textMsg = `Hello Noon by Bharat Traders Export Desk,\n\nName: ${inquiryName}\nCompany: ${inquiryCompany}\nEmail: ${inquiryEmail}\nCountry: ${inquiryCountry}\nRequirement: ${inquiryMessage || 'Wholesale Makhana Quote Request'}`;
 
     if (method === 'whatsapp') {
       const url = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(textMsg)}`;
@@ -63,25 +64,25 @@ export default function HomePage() {
   };
 
   const sutaScale = [
-    { size: '3 Suta', mm: '9.0 - 11.0 mm', use: 'Milling, Powder, Extruded Snacks', density: 'High Density' },
-    { size: '4 Suta', mm: '12.0 - 13.5 mm', use: 'Standard Commercial Retail Pouches', density: 'Standard Density' },
-    { size: '5 Suta', mm: '14.0 - 16.0 mm', use: 'Gourmet Roasted Snack Lines', density: 'High Expansion' },
-    { size: '6 Suta', mm: '16.0 - 18.0 mm', use: 'Jumbo Premium Supermarket Packs', density: 'Voluminous Pop' },
-    { size: '7 Suta', mm: '18.0 - 22.0 mm', use: 'Super Jumbo King Luxury Gifting', density: 'Top 2% Harvest' },
+    { size: '3 Suta', mm: '9.0 - 12.0 mm', use: 'Milling, Powder, Extruded Snacks', density: 'High Density' },
+    { size: '4 Suta', mm: '12.0 - 15.0 mm', use: 'Standard Commercial Retail Pouches', density: 'Standard Density' },
+    { size: '5 Suta', mm: '15.0 - 18.0 mm', use: 'Gourmet Roasted Snack Lines', density: 'High Expansion' },
+    { size: '6 Suta', mm: '18.0 - 21.0 mm', use: 'Jumbo Premium Supermarket Packs', density: 'Voluminous Pop' },
+    { size: '7 Suta', mm: '21.0 mm and above', use: 'Super Jumbo King Luxury Gifting', density: 'Largest Grade' },
   ];
 
   const faqs = [
     {
       q: 'What does "Suta" mean in Makhana sizing?',
-      a: 'Suta is the traditional Indian unit of measurement used in agricultural grading for Fox Nuts (Makhana). 1 Suta equals 1/8th of an inch (approx 3.17mm). Therefore, 3 Suta is ~9-11mm, 4 Suta is ~12-13.5mm, 5 Suta is ~14-16mm, 6 Suta is ~16-18mm, and 7 Suta is ~18mm+ super jumbo king size.',
+      a: 'Suta is the traditional Indian grading unit for Fox Nuts (Makhana). Our indicative size bands are: 3 Suta 9-12mm, 4 Suta 12-15mm, 5 Suta 15-18mm, 6 Suta 18-21mm, and 7 Suta above 21mm. The final grade for an order is confirmed on the batch specification sheet before dispatch.',
     },
     {
       q: 'Why is Fox Nut container load capacity lower than other dense nuts?',
-      a: 'Raw popped Makhana is an exceptionally lightweight, highly expanded botanical pop. A 40ft High Cube container typically holds between 6.0 to 7.8 Metric Tonnes (depending on Suta size density), compared to 20+ Tonnes for dense cashew nuts.',
+      a: 'Raw popped Makhana is an exceptionally lightweight, highly expanded botanical pop. A 40ft High Cube container typically holds about 3.5 to 4.6 Metric Tonnes depending on Suta size and packing, compared with 20+ Tonnes for dense cashew nuts. The exact load is confirmed in the quotation.',
     },
     {
       q: 'Can international buyers request paid samples before placing a bulk order?',
-      a: 'Yes! We provide paid sample packages (1kg to 5kg) featuring actual batch samples. Sample charges and international express courier air freight charges are calculated upon submission.',
+      a: 'Yes. Standard sample is 200g per grade, with 500g and 1kg options for larger testing. Samples are paid, plus courier charges, and the total is quoted before dispatch.',
     },
     {
       q: 'Why are public wholesale prices not displayed on product pages?',
@@ -89,7 +90,7 @@ export default function HomePage() {
     },
     {
       q: 'What packaging options are available for bulk export orders?',
-      a: 'We offer 10 kg vacuum boxes, 25 kg bulk poly bags, 50 kg outer protective jute/PP bags, as well as customized private-label retail pouching for international brands.',
+      a: 'We offer 10 kg cartons or PP bags, and 20 kg / 25 kg PP woven bulk bags with inner LDPE liner, Private-label retail pouches are available on request, subject to minimum quantity and artwork.',
     },
   ];
 
@@ -100,8 +101,8 @@ export default function HomePage() {
         {/* Background Overlay Image */}
         <div className="absolute inset-0 z-0 opacity-20">
           <Image
-            src="/images/WhatsApp Image 2026-11-16 at 12.39.26.jpeg"
-            alt="Raw Indian Makhana Fox Nuts background"
+            src="/images/gallery/hero-fox-nuts.webp"
+            alt="Raw Indian fox nuts close-up"
             fill
             className="object-cover"
             priority
@@ -113,7 +114,7 @@ export default function HomePage() {
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-gold/15 border border-brand-gold/50 text-brand-gold text-xs font-bold uppercase tracking-widest shadow-gold-glow">
               <BadgeCheck className="w-4 h-4 text-brand-gold" />
-              100% Pure Indian Fox Nuts (Euryale Ferox) Export Showroom
+              Raw Fox Nuts (Popped Lotus Seeds / Makhana) — B2B Export
             </div>
 
             <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
@@ -160,7 +161,7 @@ export default function HomePage() {
                 <span className="text-[11px] text-amber-200/70 uppercase tracking-wider font-semibold">Precision Machine Sizing</span>
               </div>
               <div>
-                <span className="block font-serif text-2xl font-bold text-brand-gold">0.0%</span>
+                <span className="block font-serif text-2xl font-bold text-brand-gold">Max 8%</span>
                 <span className="text-[11px] text-amber-200/70 uppercase tracking-wider font-semibold">Moisture Spec</span>
               </div>
               <div>
@@ -179,25 +180,25 @@ export default function HomePage() {
             <div className="relative mx-auto max-w-md bg-brand-ivoryDark p-5 rounded-2xl shadow-2xl border-2 border-brand-gold/50 text-brand-dark">
               <div className="relative h-64 rounded-xl overflow-hidden mb-4 border border-brand-dark/20">
                 <Image
-                  src="/images/WhatsApp Image 2026-11-16 at 12.39.275.jpeg"
-                  alt="High quality raw Makhana batch sample"
+                  src="/images/gallery/suta-size-bowls.webp"
+                  alt="Large white fox nuts in a bowl"
                   fill
                   className="object-cover"
                 />
                 <div className="absolute top-3 left-3 bg-brand-dark/95 text-brand-gold text-xs font-bold px-3 py-1 rounded-full border border-brand-gold/50">
-                  Export Batch Inspection Ready
+                  Batch specification available
                 </div>
               </div>
 
               <div className="space-y-3 p-1">
                 <div className="flex justify-between items-center border-b border-amber-900/10 pb-2">
                   <span className="font-serif font-bold text-base text-brand-dark">5 Suta Regular Grade</span>
-                  <span className="bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded">In Stock</span>
+                  <span className="bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded">Current batch on request</span>
                 </div>
                 <div className="grid grid-cols-4 gap-1.5 text-center text-xs">
                   <div className="bg-white p-2 rounded border border-amber-900/10">
                     <span className="block text-gray-500 text-[9px] uppercase font-bold">Moisture</span>
-                    <span className="font-bold text-brand-primary">0.0%</span>
+                    <span className="font-bold text-brand-primary">Max 8%</span>
                   </div>
                   <div className="bg-white p-2 rounded border border-amber-900/10">
                     <span className="block text-gray-500 text-[9px] uppercase font-bold">Broken</span>
@@ -223,6 +224,25 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+      </section>
+
+
+      {/* BUYER TRUST STRIP */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8">
+        <div className="bg-white rounded-2xl border border-amber-900/10 shadow-sm p-5 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          {[
+            ['Trial & bulk orders', 'Samples 200g-1kg per grade, paid; bulk from 100kg'],
+            ['Packing', '10kg, 20kg and 25kg PP bags with LDPE liner'],
+            ['Trade terms', 'FOB Indian port; CIF on request; 50% advance, balance against B/L or LC'],
+            ['Ports', 'JNPT Mumbai, Kolkata, Mundra'],
+          ].map(([title, desc]) => (
+            <div key={title} className="space-y-1">
+              <span className="font-bold text-brand-dark block">{title}</span>
+              <span className="text-gray-600 leading-relaxed block">{desc}</span>
+            </div>
+          ))}
+        </div>
+        <p className="text-[11px] text-gray-500 mt-3 text-center">Batch percentages shown are indicative specifications. The actual batch lab report is shared before dispatch.</p>
       </section>
 
       {/* 2. SUTA SIZING & MM CONVERSION SCALE */}
@@ -284,11 +304,11 @@ export default function HomePage() {
                       onChange={(e) => setEstimatorSuta(e.target.value)}
                       className="w-full p-2 rounded border border-gray-300 font-medium"
                     >
-                      <option value="3 Suta">3 Suta (9-11mm)</option>
-                      <option value="4 Suta">4 Suta (12-13.5mm)</option>
-                      <option value="5 Suta">5 Suta (14-16mm)</option>
-                      <option value="6 Suta">6 Suta (16-18mm)</option>
-                      <option value="7 Suta">7 Suta (18-22mm)</option>
+                      <option value="3 Suta">3 Suta (9-12mm)</option>
+                      <option value="4 Suta">4 Suta (12-15mm)</option>
+                      <option value="5 Suta">5 Suta (15-18mm)</option>
+                      <option value="6 Suta">6 Suta (18-21mm)</option>
+                      <option value="7 Suta">7 Suta (21mm+)</option>
                     </select>
                   </div>
 
@@ -308,10 +328,16 @@ export default function HomePage() {
                 <div className="p-4 bg-brand-dark text-white rounded-lg space-y-1 mt-2">
                   <span className="text-brand-gold text-[10px] font-bold uppercase tracking-wider block">Estimated Payload Capacity:</span>
                   <div className="font-serif text-2xl font-bold text-white">
-                    {estimatorContainer === '40FTHQ' ? '6.8 to 7.8 Metric Tonnes' : '2.8 to 3.2 Metric Tonnes'}
+                    {(() => {
+                      const kg = estimatorContainer === '40FTHQ' ? estimatorProduct?.container40ftHqCapacityKg : estimatorProduct?.container20ftCapacityKg;
+                      return kg ? `About ${(kg / 1000).toFixed(1)} Metric Tonnes` : 'Confirmed in quotation';
+                    })()}
                   </div>
                   <span className="text-[11px] text-amber-200/80 block">
-                    Packed in {estimatorContainer === '40FTHQ' ? '~280 to 310 Bulk 25kg Export Poly Bags' : '~110 to 125 Bulk 25kg Export Poly Bags'}
+                    {(() => {
+                      const kg = estimatorContainer === '40FTHQ' ? estimatorProduct?.container40ftHqCapacityKg : estimatorProduct?.container20ftCapacityKg;
+                      return kg ? `About ${Math.round(kg / 25)} bulk 25kg bags. Final load depends on packing and is confirmed in the quotation.` : 'Final load is confirmed in the quotation.';
+                    })()}
                   </span>
                 </div>
               </div>
@@ -319,10 +345,10 @@ export default function HomePage() {
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { title: '25kg Poly Bulk Bags', desc: 'Primary 5-layer nitrogen flushed moisture barrier poly bags with outer woven sack.', icon: Package },
-                { title: '10kg Corrugated Boxes', desc: 'Double-wall corrugated boxes with inner PE pouch for sample or air cargo orders.', icon: Box },
-                { title: 'Palletized Container Stacking', desc: 'Heat-treated wooden or ISPM-15 compliant plastic pallets with shrink wrap.', icon: Box },
-                { title: 'Phytosanitary Certification', desc: 'Official Plant Quarantine inspection certificate issued prior to port departure.', icon: ShieldCheck },
+                { title: '20kg / 25kg PP Bulk Bags', desc: 'PP woven bulk bags with food-grade inner LDPE liner for moisture protection.', icon: Package },
+                { title: '10kg Corrugated Boxes', desc: 'Cartons or PP bags with inner liner for trial, sample and air cargo orders.', icon: Box },
+                { title: 'Palletized Container Stacking', desc: 'Palletisation and shrink wrap arranged where required, with ISPM-15 pallets for wooden pallets.', icon: Box },
+                { title: 'Phytosanitary Certification', desc: 'Phytosanitary certificate arranged per shipment where the destination country requires it.', icon: ShieldCheck },
               ].map((item, idx) => (
                 <div key={idx} className="bg-white p-5 rounded-xl border border-amber-900/10 shadow-sm space-y-2">
                   <item.icon className="w-6 h-6 text-brand-gold" />
@@ -354,7 +380,7 @@ export default function HomePage() {
           <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-amber-900/10 hover:border-brand-gold transition-all group flex flex-col">
             <div className="relative h-48 bg-brand-dark">
               <Image
-                src="/images/WhatsApp Image 2026-11-16 at 12.39.26.jpeg"
+                src="/images/gallery/export-packing.webp"
                 alt="Regular Makhana 3 to 7 suta"
                 fill
                 className="object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
@@ -373,9 +399,9 @@ export default function HomePage() {
                 </p>
               </div>
               <ul className="text-xs text-gray-700 space-y-1.5 border-t border-gray-100 pt-3">
-                <li className="flex items-center gap-2">✓ 3 Suta (9-11mm) - Food Processing</li>
-                <li className="flex items-center gap-2">✓ 4 & 5 Suta (12-16mm) - Standard Wholesale</li>
-                <li className="flex items-center gap-2">✓ 6 & 7 Suta (16-18mm+) - Jumbo Premium</li>
+                <li className="flex items-center gap-2">✓ 3 Suta (9-12mm) - Food Processing</li>
+                <li className="flex items-center gap-2">✓ 4 & 5 Suta (12-18mm) - Standard Wholesale</li>
+                <li className="flex items-center gap-2">✓ 6 & 7 Suta (18-21mm+) - Jumbo Premium</li>
               </ul>
               <Link
                 href="/products?category=REGULAR"
@@ -390,7 +416,7 @@ export default function HomePage() {
           <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-amber-900/10 hover:border-brand-gold transition-all group flex flex-col">
             <div className="relative h-48 bg-brand-dark">
               <Image
-                src="/images/WhatsApp Image 2026-11-16 at 12.39.274.jpeg"
+                src="/images/gallery/regular-bulk-sack.webp"
                 alt="Mixed Size Makhana"
                 fill
                 className="object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
@@ -426,7 +452,7 @@ export default function HomePage() {
           <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-amber-900/10 hover:border-brand-gold transition-all group flex flex-col">
             <div className="relative h-48 bg-brand-dark">
               <Image
-                src="/images/WhatsApp Image 2026-11-16 at 12.39.284.jpeg"
+                src="/images/gallery/suta-size-bowls.webp"
                 alt="Handpicked Makhana"
                 fill
                 className="object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
@@ -441,13 +467,13 @@ export default function HomePage() {
                   Triple-Sorted Handpicked Makhana
                 </h3>
                 <p className="text-xs text-gray-600 mt-2 leading-relaxed">
-                  Manual handpicking past machine sorting. Zero remaining husk, zero shell fragments, and immaculate snow-white appearance.
+                  Manual handpicking past machine sorting. Carefully cleaned to remove husk and shell fragments, with a clean snow-white appearance.
                 </p>
               </div>
               <ul className="text-xs text-gray-700 space-y-1.5 border-t border-gray-100 pt-3">
                 <li className="flex items-center gap-2">✓ Handpicked Across 3, 4, 5, 6 & 7 Suta</li>
                 <li className="flex items-center gap-2">✓ AAA Gourmet Export Grade</li>
-                <li className="flex items-center gap-2">✓ Zero Shell Fragments & Low Moisture</li>
+                <li className="flex items-center gap-2">✓ Carefully Cleaned & Low Moisture</li>
               </ul>
               <Link
                 href="/products?category=HANDPICKED"
@@ -455,6 +481,34 @@ export default function HomePage() {
               >
                 Explore Handpicked Category →
               </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      {/* ABOUT SECTION */}
+      <section id="about" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-2xl p-8 lg:p-10 shadow-sm border border-amber-900/10 space-y-4">
+          <span className="text-xs font-bold text-brand-gold uppercase tracking-widest">About Us</span>
+          <h2 className="font-serif text-3xl font-bold text-brand-dark">Noon by Bharat Traders</h2>
+          <p className="text-sm text-gray-700 leading-relaxed">{settings.aboutText}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-2">
+            <div className="p-4 bg-brand-light rounded">
+              <span className="font-bold text-brand-dark block">Office</span>
+              <span className="text-gray-600">{settings.officeAddress}</span>
+            </div>
+            <div className="p-4 bg-brand-light rounded">
+              <span className="font-bold text-brand-dark block">Origin / Processing</span>
+              <span className="text-gray-600">{settings.warehouseAddress}</span>
+            </div>
+            <div className="p-4 bg-brand-light rounded">
+              <span className="font-bold text-brand-dark block">Product</span>
+              <span className="text-gray-600">Raw popped makhana (fox nuts), HS Code 2008 19 21. Packing 10kg, 20kg and 25kg.</span>
+            </div>
+            <div className="p-4 bg-brand-light rounded">
+              <span className="font-bold text-brand-dark block">Contact</span>
+              <span className="text-gray-600">{settings.contactEmail} | {settings.contactPhone}</span>
             </div>
           </div>
         </div>
@@ -515,7 +569,7 @@ export default function HomePage() {
               <div className="flex items-center gap-3 p-3 bg-brand-light rounded">
                 <Building2 className="w-5 h-5 text-brand-primary" />
                 <div>
-                  <span className="font-bold text-brand-dark block">Headquarters & Processing</span>
+                  <span className="font-bold text-brand-dark block">Office (Delhi)</span>
                   <span className="text-gray-600">{settings.officeAddress}</span>
                 </div>
               </div>

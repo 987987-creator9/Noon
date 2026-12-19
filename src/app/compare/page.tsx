@@ -176,12 +176,12 @@ export default function ComparePage() {
 
               {/* Moisture Content % */}
               <tr>
-                <td className="p-4 font-bold text-gray-700 bg-brand-ivory">Moisture Content (%)</td>
+                <td className="p-4 font-bold text-gray-700 bg-brand-ivory">Moisture, maximum (%)</td>
                 {comparedList.map((prod) => {
                   const b = prod.batches[0];
                   return (
                     <td key={prod.id} className="p-4 font-bold text-brand-primary">
-                      {b ? `${b.moisturePct}%` : '0.0%'}
+                      {b ? `Max ${b.moisturePct}%` : '—'}
                     </td>
                   );
                 })}
@@ -200,9 +200,9 @@ export default function ComparePage() {
                 })}
               </tr>
 
-              {/* Purity Specification */}
+              {/* Purity (min) */}
               <tr>
-                <td className="p-4 font-bold text-gray-700 bg-brand-ivory">Purity Spec (%)</td>
+                <td className="p-4 font-bold text-gray-700 bg-brand-ivory">Purity, minimum (%)</td>
                 {comparedList.map((prod) => {
                   const b = prod.batches[0];
                   return (

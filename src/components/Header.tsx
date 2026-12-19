@@ -28,10 +28,9 @@ export default function Header({ settings }: HeaderProps) {
   const cleanWhatsapp = settings.whatsappNumber.replace(/[^0-9]/g, '');
 
   const navLinks = [
-    { name: 'Home', href: '/' },
     { name: 'About Us', href: '/#about' },
     {
-      name: 'Our Products',
+      name: 'Products',
       href: '/products',
       hasDropdown: true,
       subItems: [
@@ -40,10 +39,10 @@ export default function Header({ settings }: HeaderProps) {
         { name: 'Category C: Handpicked Makhana', href: '/products?category=HANDPICKED' },
       ],
     },
-    { name: 'Size & Grade Comparison', href: '/compare' },
-    { name: 'Quality & Processing', href: '/quality' },
+    { name: 'Compare', href: '/compare' },
+    { name: 'Quality', href: '/quality' },
     { name: 'Packaging', href: '/packaging' },
-    { name: 'Export & Supply', href: '/export' },
+    { name: 'Export', href: '/export' },
     { name: 'Gallery', href: '/gallery' },
     { name: 'Contact', href: '/#contact' },
   ];
@@ -144,7 +143,7 @@ export default function Header({ settings }: HeaderProps) {
                 className="flex items-center gap-1.5 px-3.5 py-2 rounded text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-sm"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
-                <span>WhatsApp Desk</span>
+                <span className="whitespace-nowrap">WhatsApp</span>
               </a>
 
               <Link
@@ -152,7 +151,7 @@ export default function Header({ settings }: HeaderProps) {
                 className="flex items-center gap-1.5 px-3.5 py-2 rounded text-xs font-bold bg-brand-gold text-brand-dark hover:bg-brand-goldHover transition-colors shadow-sm"
               >
                 <Mail className="w-3.5 h-3.5" />
-                <span>Email Quotation</span>
+                <span className="whitespace-nowrap">Get a Quote</span>
               </Link>
             </div>
 
